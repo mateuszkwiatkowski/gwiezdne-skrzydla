@@ -1,0 +1,95 @@
+import { cleanName } from '../core/text';
+/**
+ * Save data of everything added after the island adventure (save v5): winter gifts and snowmen,
+ * the dragon egg and the girl's own little dragon, the sky islands' rainbow feathers, the games
+ * and the photo album. Validated and upgraded like the rest of the save.
+ */
+import { DRAGON_IDS, type DragonId } from '../interaction/IslandQuest';
+
+export type EggStage = 'hidden' | 'carried' | 'warming' | 'hatched';
+
+export interface EggSave {
+  stage: EggStage;
+  /** 0..1 warmth gathered by the fire. */
+  warmth: number;
+  /** Chosen colours (index into the baby palettes). */
+  palette: number;
+  name: string;
+  /** Different days played since hatching (the little one grows a bit each day). */
+  days: number;
+  /** The last day counted (YYYY-MM-DD). */
+  lastDay: string;
+  /** Has been told it can fly by itself. */
+  flies: boolean;
+}
+
+export interface FunSnapshot {
+  gifts: { found: DragonId[]; given: DragonId[] };
+  snowmen: number;
+  egg: EggSave;
+  /** Rainbow feathers found on the sky islands (indices). */
+  feathers: number[];
+  rainbow: boolean;
+  /** Times the girl has seen Santa's sleigh fly over (winter evenings). */
+  santaSeen: number;
+  /** The girl's own present from Santa (Christmas time): not yet, under the tree, opened. */
+  santaGift: 'none' | 'waiting' | 'opened';
+  /** Rounds of hide-and-seek and ring flights played (no scores, just for the album). */
+  hideSeek: number;
+  rings: number;
+  /** Photo thumbnails by subject (small JPEG data URLs). */
+  photos: Record<string, string>;
+}
+
+export function defaultEgg(): EggSave {
+  return { stage: 'hidden', warmth: 0, palette: 0, name: '', days: 0, lastDay: '', flies: false };
+}
+
+export function defaultFun(): FunSnapshot {
+  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {} };
+}
+
+const ids = (v: unknown): DragonId[] => (Array.isArray(v) ? DRAGON_IDS.filter((id) => (v as unknown[]).includes(id)) : []);
+const count = (v: unknown, max = 9999): number => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(max, Math.floor(v))) : 0);
+
+/** At most this many photos are kept (thumbnails are about 10 KB each). */
+export const MAX_PHOTOS = 24;
+
+export function migrateFun(raw: unknown): FunSnapshot {
+  const base = defaultFun();
+  if (!raw || typeof raw !== 'object') return base;
+  const r = raw as Record<string, unknown>;
+  const g = (r.gifts ?? {}) as Record<string, unknown>;
+  const found = ids(g.found);
+  const given = ids(g.given).filter((id) => found.includes(id));
+  const e = (r.egg ?? {}) as Record<string, unknown>;
+  const stage = (['hidden', 'carried', 'warming', 'hatched'] as const).includes(e.stage as EggStage) ? (e.stage as EggStage) : 'hidden';
+  const egg: EggSave = {
+    // Carrying the egg is not saved mid-way: it waits by the fire (or where it was found).
+    stage,
+    warmth: typeof e.warmth === 'number' && Number.isFinite(e.warmth) ? Math.max(0, Math.min(1, e.warmth)) : 0,
+    palette: count(e.palette, 5),
+    name: cleanName(e.name),
+    days: count(e.days, 365),
+    lastDay: typeof e.lastDay === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.lastDay) ? e.lastDay : '',
+    flies: e.flies === true,
+  };
+  const photos: Record<string, string> = {};
+  if (r.photos && typeof r.photos === 'object') {
+    for (const [k, v] of Object.entries(r.photos as Record<string, unknown>).slice(0, MAX_PHOTOS)) {
+      if (typeof v === 'string' && v.startsWith('data:image/') && v.length < 60_000 && k.length < 30) photos[k] = v;
+    }
+  }
+  return {
+    gifts: { found, given },
+    snowmen: count(r.snowmen),
+    egg,
+    feathers: Array.isArray(r.feathers) ? [...new Set(r.feathers.filter((i): i is number => Number.isInteger(i) && (i as number) >= 0 && (i as number) < 20))] : [],
+    rainbow: r.rainbow === true,
+    santaSeen: count(r.santaSeen),
+    santaGift: r.santaGift === 'waiting' || r.santaGift === 'opened' ? r.santaGift : 'none',
+    hideSeek: count(r.hideSeek),
+    rings: count(r.rings),
+    photos,
+  };
+}

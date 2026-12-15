@@ -1,0 +1,16 @@
+{
+  "version": 6,
+  "tamingStage": "done",
+  "tamed": true,
+  "flightUnlocked": true,
+  "quest": { "found": ["kropka", "pestka", "kropelka", "wicherek", "spioszek"], "whiteSeen": true, "introduced": true, "finale": true, "shards": [] },
+  "islands": {
+    "metFisher": true,
+    "villageFound": true,
+    "crystals": [0, 1, 2, 3],
+    "friendFreed": true,
+    "lightCrystal": true,
+    "festival": true,
+    "friend": { "girl": true, "name": "Hania" }
+  }
+}

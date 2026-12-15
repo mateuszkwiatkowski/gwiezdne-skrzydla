@@ -1,0 +1,32 @@
+{
+  "name": "gwiezdne-skrzydla",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "engines": { "node": "^22.12.0 || >=24" },
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "model": "${BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender} --background --factory-startup --python tools/blender/build_dragon.py -- public/models/dragon.glb",
+    "start": "npm run build && npm run preview",
+    "ipad": "npm run build && vite preview --host --port 4173 --strictPort",
+    "icons": "node tools/make-icons.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.1"
+  }
+}

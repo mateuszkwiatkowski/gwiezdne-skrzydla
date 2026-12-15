@@ -1,0 +1,45 @@
+// The dragon egg from nest to hatchling: node tools/shot.mjs http://localhost:5173/ x.png 7000 ./tools/egg.mjs
+import { startDone, DONE } from './lib.mjs';
+const SAVE = { islands: { ...DONE.islands, fish: 2 }, settings: { season: process.env.SEASON ?? 'summer' } };
+export default async function (page) {
+  await startDone(page, SAVE);
+  await page.waitForTimeout(1000);
+  const ctx = () => page.evaluate(() => { const c = window.__game.adventure.context; return c ? `${c.kind}:${c.label ?? ''}` : '-'; });
+  const egg = () => page.evaluate(() => JSON.stringify(window.__game.save.data.fun.egg));
+  console.log('hint', await page.evaluate(() => document.querySelector('.hint')?.textContent));
+  await page.evaluate(() => { const g = window.__game; const s = g.adventure.fun.egg.nestSpot; g.teleport(s.x + 1.3, s.z + 1.3); });
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: 'tools/shots/egg-nest.png' });
+  console.log('nest', await ctx());
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(800);
+  console.log('took', await egg());
+  await page.evaluate(() => { const g = window.__game; const f = g.adventure.fun.egg.fireSpot; g.teleport(f.x + 3, f.z + 2); });
+  await page.waitForTimeout(800);
+  console.log('fire', await ctx());
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(900);
+  await page.evaluate(() => { const g = window.__game; const f = g.adventure.fun.egg.fireSpot; g.teleport(f.x + 1.4, f.z + 1.4); });
+  await page.waitForTimeout(600);
+  console.log('warm', await ctx(), await egg());
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: 'tools/shots/egg-fire.png' });
+  await page.evaluate(() => { window.__game.save.data.fun.egg.warmth = 0.99; });
+  await page.waitForTimeout(4500);
+  console.log('hatched', await egg(), await page.evaluate(() => !document.querySelector('.panel.egg').classList.contains('hidden')));
+  await page.locator('.panel.egg .swatch').nth(1).click();
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: 'tools/shots/egg-panel.png' });
+  await page.locator('.panel.egg .egg-names .btn').nth(3).click();
+  await page.getByRole('button', { name: 'Gotowe' }).click();
+  await page.waitForTimeout(1500);
+  console.log('named', await egg());
+  await page.evaluate(() => { const g = window.__game; const b = g.adventure.fun.egg.baby; const v = new g.v3(); b.headPosition(v); g.teleport(v.x + Math.sin(b.yaw) * 1.4, v.z + Math.cos(b.yaw) * 1.4); });
+  await page.waitForTimeout(800);
+  console.log('baby', await ctx());
+  await page.keyboard.press('KeyE');
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: 'tools/shots/egg-baby.png' });
+  console.log('fish', await page.evaluate(() => window.__game.save.data.islands.fish));
+}

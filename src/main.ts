@@ -1,6 +1,7 @@
 import './style.css';
 import { detectDevice, hasWebGL2 } from './core/device';
 import { Game } from './core/Game';
+import { LANG } from './ui/lang';
 import { T } from './ui/strings';
 
 declare global {
@@ -16,6 +17,8 @@ function fatal(message: string): void {
 }
 
 async function boot(): Promise<void> {
+  document.documentElement.lang = LANG;
+  document.title = T.title;
   if (!hasWebGL2()) {
     fatal(T.errors.webgl);
     return;

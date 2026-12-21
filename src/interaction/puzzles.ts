@@ -6,7 +6,8 @@
  * and whole tens up to 100. Two right answers in a row step up, a slip steps down a little.
  */
 import { letterPuzzle } from './puzzleLetters';
-import { plural, storyPuzzle } from './puzzleStories';
+import { storyPuzzle } from './puzzleStories';
+import { T } from '../ui/strings';
 
 export type PuzzleKind = 'add' | 'sub' | 'missing' | 'compare' | 'sequence' | 'story' | 'coins' | 'groups' | 'scale' | 'tens' | 'letters' | 'syllables';
 
@@ -99,7 +100,7 @@ function arithmetic(r: Rnd, level: number): Puzzle {
     answer: String(answer),
     choices: numberChoices(r, answer, [plus ? a - b : a + b, answer + 1, answer - 1]),
     input: 'choices',
-    hint: plus ? `Policz rybki: najpierw ${a}, potem jeszcze ${b}.` : `Masz ${a} rybek. Zakryj ${b} i policz, ile zostało.`,
+    hint: plus ? T.puzzle.addHint(a, b) : T.puzzle.subHint(a, b),
     level,
   };
 }
@@ -116,15 +117,15 @@ function missing(r: Rnd, level: number): Puzzle {
   if (kind === 'first') {
     prompt = `□ + ${b} = ${c}`;
     answer = a;
-    hint = `Ile trzeba dodać do ${b}, żeby było ${c}? Licz od ${b} na palcach.`;
+    hint = T.puzzle.missingFirst(b, c);
   } else if (kind === 'second') {
     prompt = `${a} + □ = ${c}`;
     answer = b;
-    hint = `Licz od ${a} do ${c} na palcach.`;
+    hint = T.puzzle.missingSecond(a, c);
   } else {
     prompt = `${c} − □ = ${a}`;
     answer = b;
-    hint = `Ile rybek trzeba zabrać z ${c}, żeby zostało ${a}?`;
+    hint = T.puzzle.missingMinus(c, a);
   }
   return {
     kind: 'missing',
@@ -151,7 +152,7 @@ function compare(r: Rnd, level: number): Puzzle {
       answer: a < b ? '<' : a > b ? '>' : '=',
       choices: ['<', '=', '>'],
       input: 'choices',
-      hint: 'Dzióbek „<” zawsze otwiera się do większej liczby.',
+      hint: T.puzzle.compareBeak,
       level,
     };
   }
@@ -166,7 +167,7 @@ function compare(r: Rnd, level: number): Puzzle {
     answer: a + b < c ? '<' : a + b > c ? '>' : '=',
     choices: ['<', '=', '>'],
     input: 'choices',
-    hint: `Najpierw policz ${a} + ${b}, potem porównaj z ${c}.`,
+    hint: T.puzzle.compareSum(a, b, c),
     level,
   };
 }
@@ -185,7 +186,7 @@ function sequence(r: Rnd, level: number): Puzzle {
     answer: String(answer),
     choices: numberChoices(r, answer, [answer + step, answer - step]),
     input: level >= 5 ? 'keypad' : 'choices',
-    hint: step > 0 ? `Co ile rosną liczby? Sprawdź: ${xs[0]} → ${xs[1]}.` : `Co ile maleją liczby? Sprawdź: ${xs[0]} → ${xs[1]}.`,
+    hint: step > 0 ? T.puzzle.seqUp(xs[0], xs[1]) : T.puzzle.seqDown(xs[0], xs[1]),
     level,
   };
 }
@@ -197,14 +198,14 @@ function coins(r: Rnd, level: number): Puzzle {
   const answer = cs.reduce((s, c) => s + c, 0);
   return {
     kind: 'coins',
-    prompt: `${cs.map((c) => `${c} zł`).join(' + ')} = ?`,
-    story: 'Ile złotych jest w sakiewce?',
+    prompt: `${cs.map((c) => T.puzzle.coin(c)).join(' + ')} = ?`,
+    story: T.puzzle.coinsStory,
     visual: { kind: 'coins', coins: cs },
     showVisual: true,
     answer: String(answer),
     choices: numberChoices(r, answer, [answer - cs[cs.length - 1], cs.length]),
     input: level >= 5 ? 'keypad' : 'choices',
-    hint: `Zacznij od największej monety: ${cs[0]}, i dodawaj resztę.`,
+    hint: T.puzzle.coinsHint(cs[0]),
     level,
   };
 }
@@ -216,13 +217,13 @@ function groups(r: Rnd, level: number): Puzzle {
   return {
     kind: 'groups',
     prompt: Array.from({ length: boats }, () => String(each)).join(' + ') + ' = ?',
-    story: `${boats} ${plural(boats, 'łódka', 'łódki', 'łódek')}, w każdej po ${each} ${plural(each, 'rybie', 'ryby', 'ryb')}. Ile ryb razem?`,
+    story: T.puzzle.groupsStory(boats, each),
     visual: { kind: 'boats', boats, each },
     showVisual: true,
     answer: String(answer),
     choices: numberChoices(r, answer, [boats + each, answer - each, answer + each]),
     input: 'choices',
-    hint: `Licz po ${each}: ${Array.from({ length: boats }, (_, i) => each * (i + 1)).join(', ')}…`,
+    hint: T.puzzle.groupsHint(each, Array.from({ length: boats }, (_, i) => each * (i + 1))),
     level,
   };
 }
@@ -241,7 +242,7 @@ function tens(r: Rnd, level: number): Puzzle {
       answer: String(plus ? a + b : a),
       choices: [],
       input: 'keypad',
-      hint: 'Dziesiątki zostają, licz tylko jedności.',
+      hint: T.puzzle.tensOnes,
       level,
     };
   }
@@ -258,7 +259,7 @@ function tens(r: Rnd, level: number): Puzzle {
     answer: String(answer),
     choices: numberChoices(r, answer, [plus ? a + b : a - b, answer + 10, answer - 10]),
     input: level >= 6 ? 'keypad' : 'choices',
-    hint: `Każdy koszyk to 10 ryb. Policz koszyki: ${a} ${plus ? '+' : '−'} ${b}.`,
+    hint: T.puzzle.tensBaskets(a, plus ? '+' : '−', b),
     level,
   };
 }

@@ -17,6 +17,8 @@ export default defineConfig({
       args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'],
     },
     screenshot: 'only-on-failure',
+    // The tests read Polish labels; the game picks its language from the browser's.
+    locale: 'pl-PL',
   },
   webServer: {
     command: 'npm run build && npx vite preview --port 4173 --strictPort',

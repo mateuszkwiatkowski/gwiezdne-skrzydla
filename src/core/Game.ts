@@ -27,6 +27,7 @@ import { Ambience } from '../audio/ambience';
 import type { DeviceInfo } from './device';
 import { resolveProfile, type QualityProfile } from './quality';
 import { voice } from '../ui/Voice';
+import { setLang } from '../ui/lang';
 
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 
@@ -80,6 +81,10 @@ export class Game {
       onResume: () => this.resume(),
       onPause: () => this.pause(),
       onMainMenu: () => this.toMenu(),
+      onLanguage: (lang) => {
+        this.save.flush();
+        setLang(lang);
+      },
       onExportSave: () => {
         this.save.flush();
         return this.save.exportText();
@@ -196,7 +201,7 @@ export class Game {
     window.addEventListener('pagehide', () => this.save.flush());
 
     if (this.save.lastResult === 'unavailable' || !browserStorage()) ui.toast('💾', T.errors.storageOff);
-    if (this.placeholder) ui.toast('🐉', 'Model smoka nie wczytał się, gram z zastępczym.');
+    if (this.placeholder) ui.toast('🐉', T.modelFallback);
     ui.hideLoading();
     this.toMenu();
     this.running = true;

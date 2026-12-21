@@ -103,7 +103,7 @@ export async function loadSave(page: Page, save: Record<string, unknown>): Promi
 
 /** Press „Kontynuuj” and wait until the girl walks. */
 export async function continueGame(page: Page): Promise<void> {
-  await page.getByRole('button', { name: 'Kontynuuj' }).click();
+  await page.getByRole('button', { name: /(Kontynuuj|Continue)$/ }).click();
   await waitForPlay(page);
 }
 

@@ -1,4 +1,5 @@
 import { speakable } from './speakable';
+import { T } from './strings';
 
 /** What is being read: a conversation comes first, the hint is replaced when it changes. */
 export type VoiceChannel = 'talk' | 'hint' | 'news' | 'friend';
@@ -42,6 +43,8 @@ export class Voice {
   constructor(
     private synth: SynthLike | null = typeof speechSynthesis !== 'undefined' ? (speechSynthesis as unknown as SynthLike) : null,
     private make: (text: string) => UtteranceLike = (t) => new SpeechSynthesisUtterance(t) as unknown as UtteranceLike,
+    /** The voice's language (`pl-PL`, `en-GB`): a voice of the same language, the same country first. */
+    private lang = 'pl-PL',
   ) {
     this.pickVoice();
     synth?.addEventListener?.('voiceschanged', () => {
@@ -53,10 +56,14 @@ export class Voice {
 
   private pickVoice(): void {
     const all = this.synth?.getVoices() ?? [];
-    const pl = all.filter((v) => v.lang.toLowerCase().replace('_', '-').startsWith('pl'));
-    // Prefer an on-device voice (offline); among those the nicer "enhanced/premium" ones.
-    pl.sort((a, b) => Number(b.localService ?? true) - Number(a.localService ?? true) || Number(/premium|enhanced|zosia/i.test(b.name)) - Number(/premium|enhanced|zosia/i.test(a.name)));
-    this.voice = pl[0] ?? null;
+    const norm = (l: string) => l.toLowerCase().replace('_', '-');
+    const want = norm(this.lang);
+    const same = all.filter((v) => norm(v.lang).startsWith(want.slice(0, 2)));
+    const score = (v: (typeof all)[number]) =>
+      // An on-device voice (offline) first, then the right country, then the nicer "enhanced/premium" ones.
+      Number(v.localService ?? true) * 4 + Number(norm(v.lang) === want) * 2 + Number(/premium|enhanced|zosia|serena|kate|daniel/i.test(v.name));
+    same.sort((a, b) => score(b) - score(a));
+    this.voice = same[0] ?? null;
   }
 
   /** There is a Polish voice to read with. */
@@ -117,7 +124,7 @@ export class Voice {
       return;
     }
     const u = this.make(item.text);
-    u.lang = 'pl-PL';
+    u.lang = this.lang;
     u.voice = this.voice;
     u.rate = 0.92;
     u.pitch = 1.05;
@@ -141,4 +148,4 @@ export class Voice {
  * screenshot tools) stay quiet unless a test asks for the voice and listens in (`__voiceTest`).
  */
 const automated = typeof navigator !== 'undefined' && navigator.webdriver && !(globalThis as { __voiceTest?: boolean }).__voiceTest;
-export const voice = automated ? new Voice(null) : new Voice();
+export const voice = automated ? new Voice(null, undefined, T.speech.lang) : new Voice(undefined, undefined, T.speech.lang);

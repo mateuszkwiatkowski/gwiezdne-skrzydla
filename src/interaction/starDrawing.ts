@@ -3,6 +3,7 @@
  * then another, and a line joins them. Pure logic (the panel draws it, the sky shows it).
  */
 import { rng } from '../core/math';
+import { T } from '../ui/strings';
 
 export type Star = [number, number]; // [azimuth°, elevation°]
 export type Link = [number, number];
@@ -62,4 +63,4 @@ export function compact(stars: Star[], links: Link[], region: number, name: stri
   return { region, stars: used.map((i) => stars[i]), links: links.map(([a, b]) => [map.get(a)!, map.get(b)!]), name };
 }
 
-export const NAME_IDEAS = ['Wielki Smok', 'Mała Rybka', 'Latawiec', 'Kot na płocie', 'Gwiezdny Domek', 'Skrzydło', 'Korona', 'Łódka'];
+export const NAME_IDEAS = T.names.starIdeas;

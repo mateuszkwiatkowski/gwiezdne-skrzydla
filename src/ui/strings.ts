@@ -1,10 +1,17 @@
-/** All player-facing text, in Polish. Short sentences, an icon wherever possible. */
+/**
+ * All player-facing text. Short sentences, an icon wherever possible. The Polish pack is here and in
+ * `stringsIslands.ts`, `stringsFun.ts`, `stringsPlay.ts`; the English one in `en/`. `T` is the pack
+ * of the language chosen at start (`lang.ts`); TypeScript makes sure both packs have every text.
+ */
 import type { HatchId } from '../interaction/Quest';
 import type { HintKey } from '../interaction/Taming';
+import { EN } from './en/strings';
+import { LANG, type Lang } from './lang';
 import { ISLAND_TEXT } from './stringsIslands';
 import { FUN_TEXT } from './stringsFun';
+import { PLAY_TEXT } from './stringsPlay';
 
-export const T = {
+const PL = {
   title: 'Gwiezdne Skrzydła',
   subtitle: 'przygoda z gwiezdnym smokiem',
   loading: 'Wczytuję wyspę…',
@@ -124,6 +131,7 @@ export const T = {
     wake: { icon: '☀️', label: 'Obudź' },
   },
   quest: {
+    tamed: (n: string) => `${n} jest Twoim przyjacielem!`,
     intro: (n: string) => `${n} tęskni za rodziną. Poszukajmy małych smoczków!`,
     where: {
       kropka: 'Ktoś chowa się pod łódką na plaży! 🛶',
@@ -237,7 +245,15 @@ export const T = {
     retry: 'Spróbuj ponownie',
   },
   ...ISLAND_TEXT,
+  ...PLAY_TEXT,
   fun: FUN_TEXT,
   rotate: 'Obróć tablet poziomo 🔄',
   tapToStart: 'Dotknij, aby zacząć',
 };
+
+export type Texts = typeof PL;
+
+/** Both packs (to recognise default names of either language in a save). */
+export const PACKS: Record<Lang, Texts> = { pl: PL, en: EN };
+
+export const T: Texts = PACKS[LANG];

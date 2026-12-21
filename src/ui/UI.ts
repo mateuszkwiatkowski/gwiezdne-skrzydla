@@ -10,6 +10,7 @@ import { T } from './strings';
 import { voice } from './Voice';
 import { WardrobePanel } from './WardrobePanel';
 import { StarPanel } from './StarPanel';
+import { LANG, type Lang } from './lang';
 
 export interface MenuState {
   canContinue: boolean;
@@ -28,6 +29,8 @@ export interface UICallbacks {
   album(): AlbumData;
   onGuideTap(): void;
   onPhoto(): void;
+  /** Switch language (saves, then reloads the page). */
+  onLanguage(lang: Lang): void;
   sfx: TalkSounds;
 }
 
@@ -118,6 +121,11 @@ export class UI {
     const bFree = button(T.menu.freeFlight, '🐉');
     const bSet = button(T.menu.settings, '⚙️', 'small-btn');
     const bHelp = button(T.menu.help, '🎮', 'small-btn');
+    // The other language, right in the menu (the flag says which one).
+    const other: Lang = LANG === 'pl' ? 'en' : 'pl';
+    const bLang = button(T.language.names[other].slice(T.language.names[other].indexOf(' ') + 1), T.language.names[other].split(' ')[0], 'small-btn lang-btn');
+    bLang.setAttribute('lang', other);
+    bLang.addEventListener('click', () => cb.onLanguage(other));
     bNew.addEventListener('click', () => {
       if (this.menuState.canContinue) this.show(this.confirmPanel);
       else cb.onMenu('new');
@@ -127,7 +135,7 @@ export class UI {
     bSet.addEventListener('click', () => this.openSettings('menu'));
     bHelp.addEventListener('click', () => this.openHelp('menu'));
     const row = el('div', 'menu-row');
-    row.append(bSet, bHelp);
+    row.append(bSet, bHelp, bLang);
     list.append(bCont, bNew, bFree, row);
     this.menu.append(title, list);
     this.menuButtons = { cont: bCont, free: bFree };
@@ -410,6 +418,7 @@ export class UI {
       importSave: (text) => this.cb.onImportSave(text),
       toast: (icon, text) => this.toast(icon, text),
       back: () => this.closeSettings(),
+      language: (l) => this.cb.onLanguage(l),
     });
   }
 }

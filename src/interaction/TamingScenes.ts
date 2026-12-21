@@ -41,7 +41,7 @@ export class TamingScenes {
           save.data.tamed = true;
           dragon.play('hop');
           audio.discover();
-          ui.toast('💛', `${a.dragonName} jest Twoim przyjacielem!`);
+          ui.toast('💛', T.quest.tamed(a.dragonName));
           audio.setMood('explore');
           world.life.sparkleOn = false;
           break;

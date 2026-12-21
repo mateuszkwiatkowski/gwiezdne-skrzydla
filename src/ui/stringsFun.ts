@@ -1,6 +1,6 @@
 /** Player-facing text for the newer adventures (`Extras`) and the on-screen controls. Merged into `T`. */
 import type { SeasonName } from '../world/season';
-import { callName, g, genitive } from './polish';
+import { callName, dragonAccusative, g, genitive } from './polish';
 import type { SeaCreature } from '../interaction/sea';
 import type { TreasureId, WearId } from '../interaction/treasures';
 
@@ -112,7 +112,7 @@ export const FUN_TEXT = {
     start: 'Chowany!',
     hid: (n: number) => `Smoczki się schowały! Znajdź je wszystkie (${n}).`,
     hidSub: 'Chowany',
-    found: (dragonAcc: string) => `Znalazłaś ${dragonAcc}!`,
+    found: (dragon: string) => `Znalazłaś ${dragonAccusative(dragon)}!`,
     left: (n: number) => (n ? `Jeszcze ${n}` : 'Wszystkie!'),
     allFound: 'Brawo! Wszystkie smoczki znalezione! Zagramy jeszcze raz?',
   },

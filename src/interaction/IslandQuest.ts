@@ -6,6 +6,7 @@ import { cleanName } from '../core/text';
  * nothing can be lost, any order works.
  */
 import { HATCH_IDS, type HatchId } from './Quest';
+import { T } from '../ui/strings';
 
 export type DragonId = 'wegielek' | HatchId | 'perelka' | 'bursztyn';
 export const DRAGON_IDS: readonly DragonId[] = ['wegielek', ...HATCH_IDS, 'perelka', 'bursztyn'];
@@ -45,13 +46,11 @@ export type IslandEvent =
   | { kind: 'lightCrystal' }
   | { kind: 'festival' };
 
-const GIRLS = ['Zosia', 'Hania', 'Ola', 'Lena', 'Maja', 'Julka'];
-const BOYS = ['Staś', 'Antek', 'Kuba', 'Franek', 'Jaś', 'Tymek'];
 
 /** A friend with a random gender and a fitting name, so every adventure is a little different. */
 export function pickFriend(r: () => number = Math.random): Friend {
   const girl = r() < 0.5;
-  const names = girl ? GIRLS : BOYS;
+  const names = girl ? T.names.girls : T.names.boys;
   return { girl, name: names[Math.floor(r() * names.length)] };
 }
 

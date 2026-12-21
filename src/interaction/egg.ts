@@ -1,4 +1,5 @@
 /** The girl's own little dragon: how the egg warms up and how the hatchling grows. Pure logic. */
+import { T } from '../ui/strings';
 
 /** Seconds of keeping the egg company by the fire before it hatches (each cuddle adds some). */
 export const WARM_SECONDS = 45;
@@ -30,4 +31,4 @@ export function newDay(days: number, lastDay: string, today: string): { days: nu
   return { days: days + 1, grew: true };
 }
 
-export const BABY_NAMES = ['Iskierka', 'Gwiazdek', 'Puszek', 'Malinka', 'Groszek', 'Tęczuś'];
+export const BABY_NAMES = T.names.baby;

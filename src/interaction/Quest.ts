@@ -3,6 +3,7 @@
  * the island, and finally Perełka (the white dragon) comes home. Pure logic, no DOM/WebGL.
  * Nothing can fail: every step can be retried, nothing is timed.
  */
+import { T } from '../ui/strings';
 
 export type HatchId = 'kropka' | 'pestka' | 'kropelka' | 'wicherek' | 'spioszek';
 
@@ -21,11 +22,11 @@ export interface HatchDef {
 
 /** In the order the guide points to them (nearest to farthest from the beach). */
 export const HATCHLINGS: readonly HatchDef[] = [
-  { id: 'kropka', name: 'Kropka', need: 'pet', zone: 'beach', palette: 'kropka' },
-  { id: 'pestka', name: 'Pestka', need: 'feed', zone: 'valley', palette: 'pestka' },
-  { id: 'kropelka', name: 'Kropelka', need: 'reveal', zone: 'lagoon', palette: 'kropelka' },
-  { id: 'wicherek', name: 'Wicherek', need: 'flyWith', zone: 'cliffs', palette: 'wicherek' },
-  { id: 'spioszek', name: 'Śpioszek', need: 'wake', zone: 'glade', palette: 'spioszek' },
+  { id: 'kropka', name: T.names.kropka, need: 'pet', zone: 'beach', palette: 'kropka' },
+  { id: 'pestka', name: T.names.pestka, need: 'feed', zone: 'valley', palette: 'pestka' },
+  { id: 'kropelka', name: T.names.kropelka, need: 'reveal', zone: 'lagoon', palette: 'kropelka' },
+  { id: 'wicherek', name: T.names.wicherek, need: 'flyWith', zone: 'cliffs', palette: 'wicherek' },
+  { id: 'spioszek', name: T.names.spioszek, need: 'wake', zone: 'glade', palette: 'spioszek' },
 ];
 
 export const HATCH_IDS = HATCHLINGS.map((h) => h.id);

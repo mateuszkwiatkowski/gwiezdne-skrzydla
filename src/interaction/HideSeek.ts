@@ -11,7 +11,6 @@ import type { HatchId } from './Quest';
 import { warmthWord } from './games';
 import { countDone } from './Extras';
 import { T } from '../ui/strings';
-import { dragonAccusative } from '../ui/polish';
 
 const tmp = new Vector3();
 
@@ -145,7 +144,7 @@ export class HideSeek implements Extra {
         audio.happy();
         this.d.family.flock.giveBack(h.actor);
         const left = this.hiders.filter((x) => !x.found).length;
-        ui.toast('🎉', T.fun.hideSeek.found(dragonAccusative(dragonName(a, h.id))), T.fun.hideSeek.left(left));
+        ui.toast('🎉', T.fun.hideSeek.found(dragonName(a, h.id)), T.fun.hideSeek.left(left));
       }
     }
     if (this.hiders.every((h) => h.found)) {

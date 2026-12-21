@@ -1,6 +1,7 @@
 import { Color, DoubleSide, type Material, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, type Object3D, Uniform } from 'three';
 import { hashGlsl } from '../render/glsl';
 import { DRAGON_RIG_CONFIG } from './DragonRig';
+import { T } from '../ui/strings';
 
 /** Shared uniforms the animator drives (pupil size, glow of the star freckles). */
 export interface DragonMaterialControls {
@@ -204,27 +205,27 @@ export const PALETTES = {
 /** The girl's own little dragon: six colour sets to choose from when it hatches (all original). */
 export const BABY_PALETTES: { name: string; palette: DragonPalette }[] = [
   {
-    name: 'Niebo',
+    name: T.names.babyColours[0],
     palette: { back: '#5d9be0', belly: '#d8ecff', sheen: '#bfe2ff', membrane: '#8cc4ff', membraneSheen: '#ffffff', starA: '#ffffff', starB: '#ffe07a', irisInner: '#fff2a8', irisOuter: '#2f74c8', irisRim: '#123a6a', horn: '#f4f0ff' },
   },
   {
-    name: 'Malina',
+    name: T.names.babyColours[1],
     palette: { back: '#d65a8c', belly: '#ffd6e6', sheen: '#ffb0d0', membrane: '#f08cb4', membraneSheen: '#fff0f6', starA: '#fff4a0', starB: '#ffffff', irisInner: '#d8fff0', irisOuter: '#2aa08a', irisRim: '#0c3a36', horn: '#fff0d8' },
   },
   {
-    name: 'Mięta',
+    name: T.names.babyColours[2],
     palette: { back: '#3fae8c', belly: '#d9f7e8', sheen: '#a8ffe0', membrane: '#7ad8b8', membraneSheen: '#f0fff8', starA: '#fff3a0', starB: '#ff9fd0', irisInner: '#ffe0a8', irisOuter: '#c86a1e', irisRim: '#4a2208', horn: '#f4efe0' },
   },
   {
-    name: 'Słoneczko',
+    name: T.names.babyColours[3],
     palette: { back: '#e8a92a', belly: '#fff2c4', sheen: '#ffe08a', membrane: '#f4c85a', membraneSheen: '#fffbe8', starA: '#ff7a5a', starB: '#ffffff', irisInner: '#c8f0ff', irisOuter: '#3a7ac8', irisRim: '#10305a', horn: '#fff6e0' },
   },
   {
-    name: 'Fiołek',
+    name: T.names.babyColours[4],
     palette: { back: '#7a5ac8', belly: '#e8dcff', sheen: '#d8c0ff', membrane: '#a88ce8', membraneSheen: '#fbf6ff', starA: '#a8fff0', starB: '#ffe07a', irisInner: '#ffd6f0', irisOuter: '#c8408a', irisRim: '#4a0c30', horn: '#f0e8ff' },
   },
   {
-    name: 'Iskra',
+    name: T.names.babyColours[5],
     palette: { back: '#c8462e', belly: '#ffd8b8', sheen: '#ffb08a', membrane: '#e8784e', membraneSheen: '#fff0e0', starA: '#ffe07a', starB: '#a8e8ff', irisInner: '#e0ffb0', irisOuter: '#4a9a2a', irisRim: '#163a0c', horn: '#fff0dc' },
   },
 ];

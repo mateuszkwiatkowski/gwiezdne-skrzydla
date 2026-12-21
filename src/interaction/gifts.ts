@@ -1,17 +1,11 @@
 /** Mikołajki: one gift for every dragon, hidden around the islands. Pure logic, unit tested. */
+import { T } from '../ui/strings';
 import { DRAGON_IDS, type DragonId } from './IslandQuest';
 
-/** What each dragon finds in its parcel (accusative, after "dostaje"), with an emoji. */
-export const PRESENTS: Record<DragonId, { what: string; icon: string }> = {
-  wegielek: { what: 'piłkę w gwiazdki', icon: '⭐' },
-  kropka: { what: 'srebrny dzwoneczek', icon: '🔔' },
-  pestka: { what: 'pluszową rybkę', icon: '🐟' },
-  kropelka: { what: 'gumową kaczuszkę', icon: '🦆' },
-  wicherek: { what: 'kolorowy latawiec', icon: '🪁' },
-  spioszek: { what: 'puchatą poduszkę', icon: '💤' },
-  perelka: { what: 'naszyjnik z muszelek', icon: '🐚' },
-  bursztyn: { what: 'mały bębenek', icon: '🥁' },
-};
+const ICONS: Record<DragonId, string> = { wegielek: '⭐', kropka: '🔔', pestka: '🐟', kropelka: '🦆', wicherek: '🪁', spioszek: '💤', perelka: '🐚', bursztyn: '🥁' };
+
+/** What each dragon finds in its parcel (the words are in `T.presents`), with an emoji. */
+export const PRESENTS = Object.fromEntries(DRAGON_IDS.map((id) => [id, { what: T.presents[id], icon: ICONS[id] }])) as Record<DragonId, { what: string; icon: string }>;
 
 export class Gifts {
   readonly found = new Set<DragonId>();

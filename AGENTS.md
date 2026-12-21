@@ -80,9 +80,26 @@ Przed commitem: `npm run typecheck && npm test && npm run build`.
 | `audio/`       | silnik Web Audio, muzyka generatywna, efekty, `IslandSounds` (zwierzęta, deszcz, jaskinie, kryształy) |
 | `save/`        | zapis w localStorage z wersjonowaniem i migracjami |
 
+## Języki
+
+- Gra jest po polsku i po angielsku. Wszystkie teksty dla gracza są w paczkach językowych: polska w `ui/strings.ts`,
+  `stringsIslands.ts`, `stringsFun.ts`, `stringsPlay.ts` (imiona, zagadki, historyjki, słowa do liter, wypowiedzi
+  przyjaciela, słowa do czytania na głos), angielska w `ui/en/` (ten sam kształt; typ `Texts` pilnuje kompletu, a
+  `tests/unit/english.test.ts` brakujących kluczy i polskich liter). Nowy tekst dopisuj do **obu** paczek.
+- `T` to paczka języka wybranego przy starcie (`ui/lang.ts`: `?lang=`, zapamiętany wybór, język przeglądarki;
+  w testach jednostkowych zawsze polski). Zmiana języka przeładowuje stronę (`setLang`), więc stałe zbudowane z `T`
+  przy wczytaniu modułu (np. `HATCHLINGS`, `FEATHERS`, `PRESENTS`) są w porządku.
+- Odmiana: polska w `ui/polish.ts` (rodzaj, przypadki, liczba mnoga), angielska w `ui/en/grammar.ts`. Funkcje w
+  paczkach dostają imiona w mianowniku i same je odmieniają (np. `T.fun.hideSeek.found(imię)`).
+- Domyślne imiona trzech dużych smoków idą za językiem (`SaveSystem`: domyślne imię z dowolnej paczki zamienia się na
+  bieżące); własne imię rodzica zostaje. Logika gry nie zawiera tekstu: liczby i dane w kodzie, zdania w paczce.
+- Testy e2e i narzędzia działają po polsku (`locale: 'pl-PL'` w `playwright.config.ts`, `withDebug` dopisuje `lang=pl`,
+  `GAME_LANG=en` dla zrzutów po angielsku: `tools/english.mjs`); `tests/e2e/english.spec.ts` przechodzi grę po angielsku.
+  Manifest PWA zostaje polski (jeden manifest dla obu języków).
+
 ## Konwencje
 
-- Cały tekst widoczny dla gracza po polsku, krótki, duże przyciski (min. 64 px na dotyku).
+- Cały tekst widoczny dla gracza z paczek językowych (polska i angielska), krótki, duże przyciski (min. 64 px na dotyku).
 - Dziecko czyta powoli: napisy duże (podpowiedź 35 px, nowiny 32 px), a czas na ekranie zawsze
   z `ui.readTime(tekst)` (ustawienie „Tempo napisów”, `settings.textWait`), nigdy stała liczba sekund.
   Domyślne „Aż stuknę” (`'tap'`): nowiny (`ui.toast`, kolejka) i dymek przyjaciela (`ui.say`) czekają na stuknięcie.

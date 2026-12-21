@@ -1,5 +1,7 @@
 # Gwiezdne Skrzydła 🐉
 
+*English: [README.en.md](README.en.md) · [play in English](https://mateuszkwiatkowski.github.io/gwiezdne-skrzydla/?lang=en)*
+
 Spokojna gra 3D dla dzieci (powstała z myślą o siedmiolatce). Na wyspie mieszka nieśmiały, gwiezdny
 smok **Węgielek**. Dziewczynka podchodzi do niego powoli, wyciąga rękę, głaszcze go, karmi rybką,
 a potem razem lecą nad morzem.
@@ -402,6 +404,16 @@ Smok zawraca łagodnie do najbliższej wyspy, gdy odlecisz za daleko w morze.
 - **Grafika:** delikatna poświata wokół lampionów, kryształów i gwiazdek smoka, cieplejsze kolory,
   cienie sięgające daleko w locie, zacienione doliny i warstwy skał na klifach. W ustawieniu **Niska**
   obróbka obrazu jest wyłączona (gdyby gra się cięła, to pierwsza rzecz do zmiany).
+
+### Wersja angielska
+
+- Gra mówi po polsku albo po angielsku (**Star Wings**). Za pierwszym razem wybiera język przeglądarki
+  (polska przeglądarka: polski, każda inna: angielski). Zmienia się go przyciskiem z flagą w menu albo w
+  **Ustawienia → 🌍 Język**; strona się przeładowuje, zapis zostaje. Adres z `?lang=en` albo `?lang=pl` też wybiera język.
+- Domyślne imiona smoków idą za językiem (Węgielek / Cinder, Perełka / Pearl, Bursztyn / Amber, smoczki: Dot,
+  Pip, Droplet, Breezy, Sleepy). Imię wpisane przez rodzica zostaje bez zmian.
+- Po angielsku są też zagadki z literami (własna lista słów), historyjki, monety w pensach i czytanie na głos
+  angielskim głosem urządzenia.
 
 ### Jeszcze więcej zabawy (grudzień 2026)
 

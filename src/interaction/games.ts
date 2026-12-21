@@ -1,12 +1,9 @@
 /** Pure logic of the games: hot and cold, the ring course, and what's in a photo. Unit tested. */
+import { T } from '../ui/strings';
 
 /** "Cieplej / zimniej" for hide-and-seek, by distance to the nearest hidden dragon. */
-export function warmthWord(d: number): string {
-  if (d < 8) return '🔥 Gorąco! Tuż, tuż!';
-  if (d < 16) return '☀️ Cieplej, cieplej…';
-  if (d < 28) return '🌤️ Ciepło…';
-  if (d < 45) return '❄️ Zimno…';
-  return '🧊 Bardzo zimno! Szukaj gdzie indziej.';
+export function warmthWord(d: number, W = T.warmth): string {
+  return W[d < 8 ? 0 : d < 16 ? 1 : d < 28 ? 2 : d < 45 ? 3 : 4];
 }
 
 export interface Ring {

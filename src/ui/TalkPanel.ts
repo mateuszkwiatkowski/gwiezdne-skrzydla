@@ -33,7 +33,7 @@ export function visualHtml(v: PuzzleVisual): string {
     case 'boats':
       return Array.from({ length: v.boats }, () => `<div class="boat"><div>${fishRow(v.each)}</div><div class="hull">🛶</div></div>`).join('');
     case 'coins':
-      return v.coins.map((c) => `<span class="coin c${c}">${c}<small>zł</small></span>`).join('');
+      return v.coins.map((c) => `<span class="coin c${c}">${c}<small>${T.puzzle.coinUnit}</small></span>`).join('');
     case 'scale':
       return `<div class="pan">${fishRow(v.left)}</div><span class="beam">⚖️</span><div class="pan">${fishRow(v.right)}</div>`;
     case 'tens': {

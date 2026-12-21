@@ -1,4 +1,5 @@
 import { cleanName } from '../core/text';
+import { PACKS, T } from '../ui/strings';
 /**
  * Local, versioned save data. No accounts, no network. Storage is injected so it can be tested.
  */
@@ -82,9 +83,9 @@ export const DEFAULT_SETTINGS: Settings = {
   timeOfDay: 'auto',
   weather: 'live',
   season: 'auto',
-  dragonName: 'Węgielek',
-  whiteName: 'Perełka',
-  amberName: 'Bursztyn',
+  dragonName: T.names.wegielek,
+  whiteName: T.names.perelka,
+  amberName: T.names.bursztyn,
   friendName: '',
   playerName: '',
   readAloud: true,
@@ -153,6 +154,15 @@ function name(v: unknown, fallback: string): string {
   return cleanName(v) || fallback;
 }
 
+/**
+ * A big dragon's name: a name a parent chose stays; the default name of any language (Węgielek,
+ * Cinder…) becomes the default of the language played now, so switching language renames him too.
+ */
+function dragon(v: unknown, id: 'wegielek' | 'perelka' | 'bursztyn'): string {
+  const n = name(v, T.names[id]);
+  return Object.values(PACKS).some((p) => p.names[id] === n) ? T.names[id] : n;
+}
+
 const bool = (v: unknown, fallback: boolean): boolean => (typeof v === 'boolean' ? v : fallback);
 
 function oneOf<T extends string>(v: unknown, allowed: readonly T[], fallback: T): T {
@@ -198,9 +208,9 @@ export function migrate(raw: unknown): SaveData {
     timeOfDay: version >= 6 ? oneOf(s.timeOfDay, TIME_MODES, D.timeOfDay) : 'auto',
     weather: oneOf(s.weather, WEATHER_MODES, D.weather),
     season: oneOf(s.season, SEASONS, D.season),
-    dragonName: name(s.dragonName, D.dragonName),
-    whiteName: name(s.whiteName, D.whiteName),
-    amberName: name(s.amberName, D.amberName),
+    dragonName: dragon(s.dragonName, 'wegielek'),
+    whiteName: dragon(s.whiteName, 'perelka'),
+    amberName: dragon(s.amberName, 'bursztyn'),
     friendName: name(s.friendName, D.friendName),
     playerName: name(s.playerName, D.playerName),
     readAloud: bool(s.readAloud, D.readAloud),

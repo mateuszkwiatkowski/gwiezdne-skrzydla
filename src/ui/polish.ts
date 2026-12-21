@@ -1,5 +1,12 @@
 /** Small helpers for correct Polish: plurals, he/she verb endings, names in the accusative. */
-export { plural } from '../interaction/puzzleStories';
+
+/** Polish plural: 1 ryba, 2–4 ryby, 5+ ryb (and 22–24 ryby, 12–14 ryb). */
+export function plural(n: number, one: string, few: string, many: string): string {
+  if (n === 1) return one;
+  const t = n % 10;
+  const h = n % 100;
+  return t >= 2 && t <= 4 && (h < 12 || h > 14) ? few : many;
+}
 
 /** Pick the girl's or the boy's form: g(girl, 'poleciała', 'poleciał'). */
 export const g = (girl: boolean, fem: string, masc: string): string => (girl ? fem : masc);

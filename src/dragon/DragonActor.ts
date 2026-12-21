@@ -7,6 +7,7 @@ import type { DragonMaterialControls } from './DragonMaterials';
 import { DragonPoser } from './DragonPoser';
 import { DRAGON_RIG_CONFIG } from './DragonRig';
 import { ACTION_DUR, applyAction, type DragonAction, type DragonEvent } from './actions';
+import { TRICK_TIME, trickPose, type TrickKind } from './tricks';
 
 export type { DragonAction, DragonEvent };
 
@@ -74,6 +75,11 @@ export class DragonActor {
   private tmp = new Vector3();
   private q = new Quaternion();
   private e = new Euler(0, 0, 0, 'YXZ');
+  /** A trick in the air going on (see `tricks.ts`), and where the flight model put the dragon. */
+  private trick: { kind: TrickKind; t: number } | null = null;
+  private flyPos = new Vector3();
+  /** How far the trick took the dragon off its flight path (the camera follows part of it). */
+  readonly trickOffset = new Vector3();
   private flightTargets = { flap: 0, bank: 0, glide: 0 };
 
   constructor(
@@ -146,7 +152,7 @@ export class DragonActor {
     this.speed = 0;
     this.moveTarget = null;
     this.flying = false;
-    this.applyTransform();
+    this.applyTransform(0);
   }
 
   moveTo(target: Vector3 | null, speed = 2, arrive = 1.2): void {
@@ -183,6 +189,7 @@ export class DragonActor {
   setFlight(pos: Vector3, yaw: number, pitch: number, bank: number, flap: number, glide: number): void {
     this.flying = true;
     this.root.position.copy(pos);
+    this.flyPos.copy(pos);
     this.yaw = yaw;
     this.pitch = pitch;
     this.roll = bank;
@@ -191,7 +198,17 @@ export class DragonActor {
     this.flightTargets.glide = glide;
   }
 
+  /** A barrel roll or a loop (only in the air; the flight itself goes on underneath). */
+  startTrick(kind: TrickKind): void {
+    if (this.flying && !this.trick) this.trick = { kind, t: 0 };
+  }
+
+  get tricking(): boolean {
+    return !!this.trick;
+  }
+
   endFlight(): void {
+    this.trick = null;
     this.flying = false;
     this.pitch = 0;
     this.roll = 0;
@@ -209,7 +226,7 @@ export class DragonActor {
     this.updateAction(T, dt);
     Object.assign(T, this.overrides);
     this.overrides = {};
-    this.applyTransform();
+    this.applyTransform(dt);
     this.animator.update(dt);
     if (this.animator.downbeat) this.onEvent?.('flap');
 
@@ -335,8 +352,23 @@ export class DragonActor {
     if (a.t >= a.dur) this.action = null;
   }
 
-  private applyTransform(): void {
-    this.e.set(-this.pitch, this.yaw, -this.roll, 'YXZ');
+  private applyTransform(dt: number): void {
+    let pitch = this.pitch;
+    let roll = this.roll;
+    const tr = this.trick;
+    if (tr && this.flying) {
+      tr.t += dt;
+      const p = trickPose(tr.kind, tr.t / TRICK_TIME[tr.kind], this.size);
+      pitch += p.pitch;
+      roll += p.roll;
+      this.trickOffset.set(Math.sin(this.yaw) * p.forward, p.up, Math.cos(this.yaw) * p.forward);
+      this.root.position.copy(this.flyPos).add(this.trickOffset);
+      if (tr.t >= TRICK_TIME[tr.kind]) this.trick = null;
+    } else {
+      this.trick = null;
+      this.trickOffset.set(0, 0, 0);
+    }
+    this.e.set(-pitch, this.yaw, -roll, 'YXZ');
     this.q.setFromEuler(this.e);
     this.root.quaternion.copy(this.q);
   }

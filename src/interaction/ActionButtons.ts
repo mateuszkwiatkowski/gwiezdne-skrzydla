@@ -64,7 +64,8 @@ export class ActionButtons {
     if (m === 'fly') {
       const cave = a.islands.caves.flyInOffered;
       const fly = cave ? { icon: '💎', label: T.cave.enter } : { icon: '🛬', label: T.actions.land };
-      tc.setContext({ mode: 'fly', interact: null, fly, call: false, pulseInteract: false, pulseFly: a.director.wantsFinale || cave });
+      const trick = { icon: '✨', label: T.fun.tricks.button };
+      tc.setContext({ mode: 'fly', interact: trick, fly, call: false, pulseInteract: a.d.save.data.fun.tricks === 0, pulseFly: a.director.wantsFinale || cave });
       return;
     }
     if (m === 'landing' || m === 'dismount') {

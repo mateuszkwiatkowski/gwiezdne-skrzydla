@@ -45,3 +45,21 @@ describe('life at sea', () => {
     expect(migrateFun({}).sea).toEqual({ seen: [], caught: 0 });
   });
 });
+
+describe('tricks in the air', async () => {
+  const { trickPose, TRICK_TIME } = await import('../../src/dragon/tricks');
+  it('a loop goes up and over and ends back on the flight path, nose all the way round', () => {
+    const mid = trickPose('loop', 0.5);
+    expect(mid.up).toBeGreaterThan(8);
+    expect(mid.pitch).toBeCloseTo(Math.PI, 5);
+    const end = trickPose('loop', 1);
+    expect(end.up).toBeCloseTo(0, 5);
+    expect(end.forward).toBeCloseTo(0, 5);
+    expect(end.pitch).toBeCloseTo(Math.PI * 2, 5);
+  });
+  it('a barrel roll turns once round and never dips below the path', () => {
+    for (let u = 0; u <= 1; u += 0.05) expect(trickPose('roll', u).up).toBeGreaterThanOrEqual(0);
+    expect(trickPose('roll', 1).roll).toBeCloseTo(Math.PI * 2, 5);
+    expect(TRICK_TIME.roll).toBeLessThan(TRICK_TIME.loop);
+  });
+});

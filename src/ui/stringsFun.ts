@@ -136,6 +136,12 @@ export const FUN_TEXT = {
     caughtSub: 'Rybka z morza',
     hintSkim: (dragon: string) => `Leć nisko nad wodą, a ${dragon} złowi rybkę 🐟`,
   },
+  tricks: {
+    button: 'Sztuczka',
+    hint: 'Stuknij ✨, a smok zrobi sztuczkę w powietrzu!',
+    higher: 'Wyżej! Sztuczki robimy wysoko w górze.',
+    first: (dragon: string) => `Hura! ${dragon} umie robić sztuczki! Smoczki też spróbują.`,
+  },
   seasons: SEASON_NEWS,
   seasonSub: 'Nowa pora roku',
   mounts: {

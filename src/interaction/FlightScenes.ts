@@ -233,9 +233,12 @@ export class FlightScenes {
     const f = a.flight;
     const climb = clamp(input.moveY + (input.up ? 1 : 0) - (input.down ? 1 : 0), -1, 1);
     f.update(dt, { steer: -input.moveX, climb, boost: input.boost }, this.env);
+    if (input.interact) a.fun.tricks.tryTrick();
     dragon.setFlight(tmp.set(f.x, f.y, f.z), f.yaw, f.pitch, f.bank, f.flap, 1 - f.flap);
     dragon.intent.lookAt = null;
-    camera.updateFly(dt, input, { position: dragon.position, yaw: f.yaw, pitch: f.pitch, bank: f.bank, speed01: f.speed01 });
+    // During a loop the camera rises with the dragon, a little less, so the loop shows.
+    const follow = tmp2.copy(dragon.position).addScaledVector(dragon.trickOffset, 0.75);
+    camera.updateFly(dt, input, { position: follow, yaw: f.yaw, pitch: f.pitch, bank: f.bank, speed01: f.speed01 });
     a.d.player.position.copy(dragon.position);
 
     this.firstFlightHint -= dt;

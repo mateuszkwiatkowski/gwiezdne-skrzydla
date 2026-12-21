@@ -213,6 +213,9 @@ Kontrakt jest w `src/dragon/DragonRig.ts`:
 - Klucz zapisu: `gwiezdne-skrzydla/save`. Zapisy spod starych kluczy `skrzydla-…/save` są wczytywane raz
   (najnowszy) i zostają jako kopia.
 - CI (`.github/workflows/ci.yml`): typecheck, testy jednostkowe, build. Playwright wymaga GPU i biegnie lokalnie.
+- Wdrożenie: `.github/workflows/pages.yml` publikuje każdy push do `main` (po typecheck, testach i buildzie) na
+  <https://mateuszkwiatkowski.github.io/gwiezdne-skrzydla/>. Strona leży pod podścieżką: wszystkie ścieżki w buildzie
+  muszą być względne (`base: './'`, `models/…`, `./sw.js`), nigdy od `/`. Zmiana na `main` trafia do dzieci od razu.
 
 ---
 

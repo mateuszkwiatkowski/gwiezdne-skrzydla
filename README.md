@@ -4,7 +4,10 @@ Spokojna gra 3D dla dzieci (powstała z myślą o siedmiolatce). Na wyspie miesz
 smok **Węgielek**. Dziewczynka podchodzi do niego powoli, wyciąga rękę, głaszcze go, karmi rybką,
 a potem razem lecą nad morzem.
 
-Gra działa w przeglądarce (Safari, Chrome, Firefox) i jako aplikacja na iPadzie, także bez internetu.
+**Zagraj w przeglądarce: <https://mateuszkwiatkowski.github.io/gwiezdne-skrzydla/>**
+(Safari, Chrome, Firefox; na iPadzie można ją dodać do ekranu początkowego i grać bez internetu, punkt 5).
+
+Gra działa w przeglądarce i jako aplikacja na iPadzie, także bez internetu.
 Kod jest na licencji MIT, model smoka i ikony na CC0 (szczegóły w pliku [LICENSE](LICENSE)).
 
 W grze nie ma reklam, zakupów, kont, internetu, punktów, przegrywania ani niczego strasznego.
@@ -24,7 +27,7 @@ Postęp zapisuje się sam, na urządzeniu.
 2. [Uruchomienie gry na Macu](#2-uruchomienie-gry-na-macu)
 3. [Gra na iPadzie w tej samej sieci Wi-Fi (szybki podgląd)](#3-gra-na-ipadzie-w-tej-samej-sieci-wi-fi-szybki-podgląd)
 4. [Wersja produkcyjna](#4-wersja-produkcyjna)
-5. [Instalacja na iPadzie jako aplikacja (HTTPS przez Tailscale)](#5-instalacja-na-ipadzie-jako-aplikacja-https-przez-tailscale)
+5. [Instalacja na iPadzie jako aplikacja](#5-instalacja-na-ipadzie-jako-aplikacja)
 6. [Sprawdzenie, czy gra działa bez internetu](#6-sprawdzenie-czy-gra-działa-bez-internetu)
 7. [Zapis gry: kopia i przywracanie](#7-zapis-gry-kopia-i-przywracanie)
 8. [Wymiana modelu smoka na lepszy](#8-wymiana-modelu-smoka-na-lepszy)
@@ -120,13 +123,34 @@ npm run preview
 
 i otwórz <http://localhost:4173>.
 
-## 5. Instalacja na iPadzie jako aplikacja (HTTPS przez Tailscale)
+## 5. Instalacja na iPadzie jako aplikacja
+
+### Najprościej: z internetu
+
+Gra jest opublikowana na GitHub Pages, z HTTPS. Nie trzeba Maca ani niczego instalować.
+
+1. Na iPadzie otwórz **Safari** i wejdź na <https://mateuszkwiatkowski.github.io/gwiezdne-skrzydla/>.
+2. Poczekaj, aż gra się wczyta i pokaże menu. Wtedy wszystkie pliki są już zapisane na iPadzie.
+3. Stuknij przycisk **Udostępnij** (kwadrat ze strzałką) → **Do ekranu początkowego** → **Dodaj**.
+4. Uruchom grę z nowej ikony **jeden raz, póki jest internet**. Od tej chwili działa także bez internetu.
+
+**Aktualizacje:** każda zmiana wypchnięta do gałęzi `main`, która przejdzie testy, sama trafia na stronę
+(GitHub Actions, plik `.github/workflows/pages.yml`). Na iPadzie nowa wersja pobierze się przy najbliższym
+uruchomieniu z internetem; zamknij grę i otwórz ją jeszcze raz. **Zapis gry zostaje.**
+
+**Zapis jest osobny dla każdego adresu.** Postępy z wersji lokalnej (`localhost`, Tailscale) nie przejdą
+same na wersję z internetu. Przenieś je kopią: w starej wersji **Ustawienia → Dla rodzica → Zapisz kopię
+postępów**, w nowej **Wczytaj kopię postępów** (punkt 7).
+
+Strona nie zbiera żadnych danych: gra nie ma statystyk, ciasteczek ani połączeń z innymi serwerami.
+
+### Własna wersja przez Tailscale (np. do sprawdzenia zmian przed publikacją)
 
 Masz już Tailscale na Macu. Tailscale tworzy prywatną sieć między Twoimi urządzeniami i daje
 prawdziwy certyfikat HTTPS. Gra nie trafia do publicznego internetu, widzą ją tylko Twoje
 urządzenia.
 
-### Jednorazowe przygotowanie
+#### Jednorazowe przygotowanie
 
 1. **Na iPadzie** zainstaluj aplikację **Tailscale** z App Store i zaloguj się na **to samo konto**
    co na Macu.
@@ -134,7 +158,7 @@ urządzenia.
    - **MagicDNS**,
    - **HTTPS Certificates** (przycisk „Enable HTTPS”).
 
-### Udostępnienie gry
+#### Udostępnienie gry
 
 1. Na Macu, w Terminalu, w folderze gry:
 
@@ -153,7 +177,7 @@ urządzenia.
    Pojawi się adres w rodzaju `https://twoj-mac.nazwa-sieci.ts.net/`. Ten adres jest Twój,
    widoczny tylko w Twojej sieci Tailscale.
 
-### Instalacja na iPadzie
+#### Instalacja na iPadzie
 
 1. Na iPadzie upewnij się, że Tailscale jest **połączony** (przełącznik w aplikacji Tailscale).
 2. Otwórz **Safari** i wpisz adres `https://….ts.net/` z poprzedniego kroku.
@@ -163,7 +187,7 @@ urządzenia.
 6. Uruchom grę z tej ikony **jeden raz, póki jest połączenie**. Od tej chwili działa bez internetu
    i bez Maca.
 
-### Wyłączenie udostępniania
+#### Wyłączenie udostępniania
 
 Gdy gra jest już na iPadzie, możesz zamknąć oba okna Terminala i wyłączyć udostępnianie:
 
@@ -171,7 +195,7 @@ Gdy gra jest już na iPadzie, możesz zamknąć oba okna Terminala i wyłączyć
 /Applications/Tailscale.app/Contents/MacOS/Tailscale serve reset
 ```
 
-### Aktualizacja gry w przyszłości
+#### Aktualizacja gry w przyszłości
 
 Powtórz „Udostępnienie gry”, a potem na iPadzie otwórz grę z ikony (z włączonym Tailscale),
 zamknij ją i otwórz jeszcze raz. Nowa wersja pobierze się sama, **zapis gry zostaje**.
@@ -393,7 +417,7 @@ przechodzą całą historię: od pierwszego spotkania i lotu przez rodzinę smoc
 i święto latarni, po zimę, jajo, podniebne wyspy, zabawy i zmiany pór dnia. Sprawdzają też brak błędów
 w konsoli, brak połączeń z internetem, działanie offline, to, że nic nie zasłania przycisków
 (Chrome i Firefox), oraz układ ekranu i dotyk w rozdzielczościach iPada Pro 11" i 13".
-GitHub Actions uruchamia przy każdej zmianie kontrolę typów, testy logiki i build.
+GitHub Actions uruchamia przy każdej zmianie kontrolę typów, testy logiki i build, a z gałęzi `main` publikuje grę na GitHub Pages.
 
 Ograniczenia:
 
@@ -413,7 +437,7 @@ Ograniczenia:
   pokaże, w co trafiały kliknięcia; dołącz go do zgłoszenia błędu.
 
 - **„command not found: npm”** → zainstaluj Node.js (punkt 1) i otwórz nowe okno Terminala.
-- **Na iPadzie biały ekran albo „Ups!”** → odśwież stronę; sprawdź, czy Tailscale jest połączony.
+- **Na iPadzie biały ekran albo „Ups!”** → odśwież stronę; przy pierwszym uruchomieniu potrzebny jest internet (przy wersji przez Tailscale: czy Tailscale jest połączony).
 - **Brak dźwięku na iPadzie** → wyłącz przełącznik wyciszenia / podgłośnij; dźwięk startuje
   po pierwszym stuknięciu w grę (taki jest wymóg Safari).
 - **Gra się tnie** → Ustawienia → Grafika → Niska.

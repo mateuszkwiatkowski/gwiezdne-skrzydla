@@ -64,7 +64,7 @@ smoka (patrz punkt 8).
 Pobierz grę z GitHuba (zielony przycisk **Code → Download ZIP**, potem rozpakuj) albo, jeśli masz Git:
 
 ```sh
-git clone <adres repozytorium>
+git clone https://github.com/mateuszkwiatkowski/gwiezdne-skrzydla.git
 ```
 
 W Terminalu przejdź do folderu z grą: wpisz `cd ` (ze spacją), przeciągnij folder z Findera

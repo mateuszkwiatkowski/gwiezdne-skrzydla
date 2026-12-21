@@ -5,6 +5,7 @@ import type { Adventure } from './Adventure';
 import type { Extra } from './Extras';
 import { fishInMouth } from './feeding';
 import { BASKET_FROM_SEA, CATCH_REST, type SeaCreature, seaEncounter, SKIM_HEIGHT, skim } from './sea';
+import { dragonName } from './feeding';
 
 const tmp = new Vector3();
 
@@ -108,16 +109,22 @@ export class SeaFun implements Extra {
     audio.chomp();
     this.fun.caught++;
     const q = this.a.islands.quest;
-    const name = this.d.save.data.settings.dragonName;
+    const name = this.rider;
+    const girl = this.d.family.leaderId === 'perelka';
     if (q.s.fish < BASKET_FROM_SEA) {
       q.catchFish();
-      ui.toast('🐟', T.fun.sea.caughtBasket(name), T.fun.sea.caughtSub);
-    } else ui.toast('🐟', T.fun.sea.caughtEats(name));
+      ui.toast('🐟', T.fun.sea.caughtBasket(name, girl), T.fun.sea.caughtSub);
+    } else ui.toast('🐟', T.fun.sea.caughtEats(name, girl));
+  }
+
+  /** The dragon being ridden now (Węgielek, Perełka or Bursztyn). */
+  private get rider(): string {
+    return dragonName(this.a, this.d.family.leaderId);
   }
 
   hint(): string | null {
     // Once, on the first crossings: how to catch a fish.
     if (this.a.mode !== 'fly' || !this.overSea || this.fun.caught > 0) return null;
-    return T.fun.sea.hintSkim(this.d.save.data.settings.dragonName);
+    return T.fun.sea.hintSkim(this.rider);
   }
 }

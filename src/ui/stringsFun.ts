@@ -1,6 +1,6 @@
 /** Player-facing text for the newer adventures (`Extras`) and the on-screen controls. Merged into `T`. */
 import type { SeasonName } from '../world/season';
-import { callName, genitive } from './polish';
+import { callName, g, genitive } from './polish';
 import type { SeaCreature } from '../interaction/sea';
 import type { TreasureId, WearId } from '../interaction/treasures';
 
@@ -132,8 +132,8 @@ export const FUN_TEXT = {
     } as Record<SeaCreature, string>,
     names: { dolphins: 'Delfiny', whale: 'Wieloryb', glowfish: 'Świecące rybki' } as Record<SeaCreature, string>,
     sub: 'Mieszkańcy morza',
-    caughtBasket: (dragon: string) => `${dragon} złowił rybkę! Jest w koszyku dla smoczków.`,
-    caughtEats: (dragon: string) => `${dragon} złowił rybkę i zjadł ją ze smakiem. Mniam!`,
+    caughtBasket: (dragon: string, girl = false) => `${dragon} ${g(girl, 'złowiła', 'złowił')} rybkę! Jest w koszyku dla smoczków.`,
+    caughtEats: (dragon: string, girl = false) => `${dragon} ${g(girl, 'złowiła', 'złowił')} rybkę i ${g(girl, 'zjadła', 'zjadł')} ją ze smakiem. Mniam!`,
     caughtSub: 'Rybka z morza',
     hintSkim: (dragon: string) => `Leć nisko nad wodą, a ${dragon} złowi rybkę 🐟`,
   },

@@ -3,6 +3,7 @@ import type { TrickKind } from '../dragon/tricks';
 import { T } from '../ui/strings';
 import type { Adventure } from './Adventure';
 import { countDone, type Extra } from './Extras';
+import { dragonName } from './feeding';
 
 /** Tricks need some air under the wings (metres above the ground or the sea). */
 export const TRICK_HEIGHT = 10;
@@ -49,7 +50,7 @@ export class TrickFun implements Extra {
       a.later(0.35 * ++i, () => kid.startTrick(kind));
     }
     a.later(kind === 'loop' ? 2 : 1.2, () => audio.happy());
-    if (save.data.fun.tricks === 0) ui.toast('💫', T.fun.tricks.first(save.data.settings.dragonName));
+    if (save.data.fun.tricks === 0) ui.toast('💫', T.fun.tricks.first(dragonName(a, family.leaderId)));
     countDone(a, 'tricks', 'tricks');
   }
 

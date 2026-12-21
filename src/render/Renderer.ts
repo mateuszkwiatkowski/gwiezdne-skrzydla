@@ -7,12 +7,22 @@ export interface RendererCallbacks {
   onContextRestored(): void;
 }
 
-/** Owns the WebGLRenderer: sizing, adaptive resolution and context loss handling. */
+/**
+ * Owns the WebGLRenderer: sizing, adaptive resolution and context loss handling.
+ *
+ * Resizing the canvas clears it. Done between two frames (a resize event, or a resolution change
+ * after a frame was drawn) the browser shows the empty canvas: a blink. So size changes only mark
+ * the renderer dirty, and the new size is applied right before the next frame is drawn, and only
+ * when something really changed (Safari sends resize events with the same size).
+ */
 export class Renderer {
   readonly gl: WebGLRenderer;
   readonly adaptive: AdaptiveResolution;
   private width = 1;
   private height = 1;
+  /** The size and pixel ratio the canvas and buffers have now (0 = apply before the next frame). */
+  private applied = { width: 0, height: 0, pixelRatio: 0 };
+  private sizeDirty = true;
   private fx: PostFX | null = null;
   private fxSamples = 0;
   private scene: Scene | null = null;
@@ -47,9 +57,10 @@ export class Renderer {
     });
     canvas.addEventListener('webglcontextrestored', () => cb.onContextRestored());
 
-    window.addEventListener('resize', () => this.resize());
-    window.visualViewport?.addEventListener('resize', () => this.resize());
-    this.resize();
+    const dirty = () => (this.sizeDirty = true);
+    window.addEventListener('resize', dirty);
+    window.visualViewport?.addEventListener('resize', dirty);
+    this.applySize();
   }
 
   /** The scene to draw (post-processing needs it up front). */
@@ -67,22 +78,33 @@ export class Renderer {
     this.adaptive.setRange(Math.min(profile.minPixelRatio, dpr), Math.min(profile.maxPixelRatio, dpr));
     this.adaptive.pixelRatio = Math.min(profile.maxPixelRatio, dpr);
     this.gl.shadowMap.enabled = profile.shadows;
-    this.applyPixelRatio();
+    this.resize();
   }
 
+  /** Size everything again before the next frame (after a lost context or a new profile). */
   resize(): void {
-    this.width = Math.max(1, window.innerWidth);
-    this.height = Math.max(1, window.innerHeight);
-    this.gl.setSize(this.width, this.height, false);
-    this.camera.aspect = this.width / this.height;
-    this.camera.updateProjectionMatrix();
-    this.applyPixelRatio();
+    this.sizeDirty = true;
+    this.applied.pixelRatio = 0;
   }
 
-  private applyPixelRatio(): void {
-    this.gl.setPixelRatio(this.adaptive.pixelRatio);
+  /** Bring the canvas and buffers to the window size and pixel ratio; nothing when they match. */
+  private applySize(): void {
+    if (this.sizeDirty) {
+      this.sizeDirty = false;
+      this.width = Math.max(1, window.innerWidth);
+      this.height = Math.max(1, window.innerHeight);
+    }
+    const a = this.applied;
+    const pixelRatio = this.adaptive.pixelRatio;
+    if (a.width === this.width && a.height === this.height && a.pixelRatio === pixelRatio) return;
+    if (a.width !== this.width || a.height !== this.height) {
+      this.camera.aspect = this.width / this.height;
+      this.camera.updateProjectionMatrix();
+    }
+    this.gl.setPixelRatio(pixelRatio);
     this.gl.setSize(this.width, this.height, false);
-    this.fx?.setSize(this.width, this.height, this.adaptive.pixelRatio);
+    this.fx?.setSize(this.width, this.height, pixelRatio);
+    this.applied = { width: this.width, height: this.height, pixelRatio };
   }
 
   setMood(m: PostFXMood): void {
@@ -91,12 +113,13 @@ export class Renderer {
 
   /** Draw a frame: through the post-processing chain when it's on. */
   render(scene: Scene): void {
+    this.applySize();
     if (this.fx) this.fx.render();
     else this.gl.render(scene, this.camera);
   }
 
-  /** Call once per frame with the real frame delta. */
+  /** Call once per frame with the real frame delta (a new resolution shows from the next frame). */
   adapt(dt: number): void {
-    if (this.adaptive.update(dt)) this.applyPixelRatio();
+    this.adaptive.update(dt);
   }
 }

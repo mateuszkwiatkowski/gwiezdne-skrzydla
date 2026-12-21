@@ -112,6 +112,10 @@ Przed commitem: `npm run typecheck && npm test && npm run build`.
 - Nie dodawaj zależności bez wyraźnej potrzeby. Żadnych usług zewnętrznych, analityki, linków na zewnątrz.
 - Profile jakości są w `src/core/quality.ts`; nowe kosztowne efekty muszą mieć przełącznik w profilu.
   Obróbka obrazu (`postfx`) i zasięg cieni (`shadowReach`) też są w profilu; na „Niska” obróbka jest wyłączona.
+- Zmiana rozmiaru płótna czyści obraz: rozmiar i rozdzielczość zmienia tylko `Renderer` tuż przed rysowaniem klatki
+  (i tylko gdy naprawdę się zmieniły). Nigdy nie wołaj `gl.setSize`/`setPixelRatio` poza nim, bo obraz mrugnie.
+  Adaptacyjna rozdzielczość (`AdaptiveResolution`) zmienia się rzadko i nie krąży w kółko; sprawdza to
+  `tools/blink.mjs` (`SLOW=1.85 CLIFF=1` udaje kartę graficzną na granicy płynności) i `tests/unit/adaptiveResolution.test.ts`.
 - Zrzuty „przed / po” zmian w grafice: `OUT=before|after node tools/shot.mjs URL x.png 7000 ./tools/look.mjs`.
 - Kolory w shaderach przed `pow()` zawsze `clamp(…, 0.0, 1.0)`: przy MSAA (obróbka obrazu) wartości poza trójkątem
   bywają ujemne, `pow` daje NaN, a poświata robi z tego migające iskierki (było tak z trawą w Firefoksie).

@@ -1,6 +1,7 @@
 import { cleanName } from '../core/text';
 import type { Settings } from '../save/SaveSystem';
 import { T } from './strings';
+import { voice } from './Voice';
 
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, html?: string): HTMLElementTagNameMap[K] {
   const e = document.createElement(tag);
@@ -47,7 +48,7 @@ export function renderSettings(p: HTMLElement, settings: Settings, h: SettingsHa
     row.appendChild(input);
     body.appendChild(row);
   };
-  const toggle = (label: string, key: 'muted' | 'simpleFlight' | 'hints', note?: string) => {
+  const toggle = (label: string, key: 'muted' | 'simpleFlight' | 'hints' | 'readAloud', note?: string) => {
     const row = el('label', 'row toggle');
     row.innerHTML = `<span>${label}${note ? `<small>${note}</small>` : ''}</span>`;
     const input = el('input');
@@ -85,6 +86,7 @@ export function renderSettings(p: HTMLElement, settings: Settings, h: SettingsHa
   toggle(S.simpleFlight, 'simpleFlight', S.simpleFlightNote);
   slider(S.sensitivity, 'sensitivity', 0.5, 1.5);
   toggle(S.hints, 'hints');
+  toggle(S.readAloud, 'readAloud', voice.available ? S.readAloudNote : S.readAloudNone);
   segmented(S.textWait, 'textWait', S.textWaits, S.textWaitNote);
   segmented(S.time, 'timeOfDay', S.times, S.timeNote);
   segmented(S.weather, 'weather', S.weathers);

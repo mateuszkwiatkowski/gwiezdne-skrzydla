@@ -42,6 +42,8 @@ export interface Settings {
   friendName: string;
   /** The player's name, used now and then by the people in the game ('' = no name). */
   playerName: string;
+  /** Read hints, news and conversations aloud (the system's Polish voice, offline). */
+  readAloud: boolean;
   /** How hard the fisherman's riddles start (they adapt by themselves). */
   puzzles: Difficulty;
   /** Numbers, letters, or both. */
@@ -85,6 +87,7 @@ export const DEFAULT_SETTINGS: Settings = {
   amberName: 'Bursztyn',
   friendName: '',
   playerName: '',
+  readAloud: true,
   puzzles: 'normal',
   puzzleTopics: 'both',
 };
@@ -200,6 +203,7 @@ export function migrate(raw: unknown): SaveData {
     amberName: name(s.amberName, D.amberName),
     friendName: name(s.friendName, D.friendName),
     playerName: name(s.playerName, D.playerName),
+    readAloud: bool(s.readAloud, D.readAloud),
     puzzles: oneOf(s.puzzles, DIFFICULTIES, D.puzzles),
     puzzleTopics: oneOf(s.puzzleTopics, PUZZLE_TOPICS, D.puzzleTopics),
   };

@@ -3,7 +3,7 @@ import type { Friend } from '../interaction/IslandQuest';
 import { accusative, callName, g, playerName, vocative } from './polish';
 
 export const ISLAND_TEXT = {
-  talk: { next: 'Dalej' },
+  talk: { next: 'Dalej', again: 'Przeczytaj jeszcze raz' },
   riddle: {
     ask: 'Zagadka! Pomyśl spokojnie 🙂',
     right: (a: string) => `Brawo! To ${a}. Proszę, rybka dla smoków! 🐟`,

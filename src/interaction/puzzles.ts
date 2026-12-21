@@ -26,6 +26,8 @@ export interface Puzzle {
   prompt: string;
   /** A short story sentence (instead of, or above, the prompt). */
   story?: string;
+  /** What to read aloud, when the story shows a picture instead of a word (🐱 → "kot"). */
+  say?: string;
   /** Pictures to count. Shown from the start on easy levels, as a hint on harder ones. */
   visual?: PuzzleVisual;
   /** Show the visual straight away? */

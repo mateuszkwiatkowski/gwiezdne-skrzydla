@@ -71,6 +71,7 @@ function firstLetter(r: Rnd, level: number): Puzzle {
   return {
     kind: 'letters',
     story: `Na jaką literę zaczyna się słowo ${w.icon}?`,
+    say: `Na jaką literę zaczyna się słowo ${w.word.toLowerCase()}?`,
     prompt: `${w.icon}  ?${w.word.slice(1)}`,
     showVisual: false,
     answer: w.word[0],
@@ -87,6 +88,7 @@ function lastLetter(r: Rnd, level: number): Puzzle {
   return {
     kind: 'letters',
     story: `Na jaką literę kończy się słowo ${w.icon}?`,
+    say: `Na jaką literę kończy się słowo ${w.word.toLowerCase()}?`,
     prompt: `${w.icon}  ${w.word.slice(0, -1)}?`,
     showVisual: false,
     answer: last,
@@ -106,6 +108,7 @@ function missingSyllable(r: Rnd, level: number): Puzzle {
   return {
     kind: 'syllables',
     story: `Jakiej sylaby brakuje w słowie ${w.icon}?`,
+    say: `Jakiej sylaby brakuje w słowie ${w.word.toLowerCase()}?`,
     prompt: `${w.icon}  ${shown}`,
     showVisual: false,
     answer,

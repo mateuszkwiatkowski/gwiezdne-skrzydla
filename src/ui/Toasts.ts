@@ -1,5 +1,6 @@
 import { esc } from '../core/text';
 import { readSeconds, waitsForTap, type TextPace } from './readTime';
+import { voice } from './Voice';
 
 interface Pending {
   icon: string;
@@ -24,6 +25,8 @@ export class Toasts {
   /** Bubbles that have been up long enough to make room for newer news. */
   private stale: (() => void)[] = [];
   pace: TextPace = 'tap';
+  /** A bubble comes up (to read it aloud). */
+  onShow: ((text: string) => void) | null = null;
 
   constructor(readonly el: HTMLElement) {}
 
@@ -47,6 +50,7 @@ export class Toasts {
     t.innerHTML = `<span class="ic">${p.icon}</span><div>${p.sub ? `<div class="sub">${p.sub}</div>` : ''}<div>${p.text}</div></div>${tap ? CLOSE : ''}`;
     this.el.appendChild(t);
     this.shown++;
+    this.onShow?.(p.text);
     let gone = false;
     const hide = () => {
       if (gone) return;
@@ -88,6 +92,7 @@ export class SayBubble {
   show(icon: string, name: string, text: string): void {
     const tap = waitsForTap(this.pace);
     this.el.innerHTML = `<span class="ic">${icon}</span><div><div class="who">${esc(name)}</div><div>${text}</div></div>${tap ? CLOSE : ''}`;
+    voice.say(text, 'friend');
     this.el.classList.remove('hidden', 'pop');
     void this.el.offsetWidth;
     this.el.classList.add('pop');

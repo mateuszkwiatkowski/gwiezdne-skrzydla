@@ -26,6 +26,7 @@ import { snapshot } from '../render/snapshot';
 import { Ambience } from '../audio/ambience';
 import type { DeviceInfo } from './device';
 import { resolveProfile, type QualityProfile } from './quality';
+import { voice } from '../ui/Voice';
 
 const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()));
 
@@ -33,6 +34,8 @@ export type GameState = 'loading' | 'menu' | 'playing' | 'paused' | 'viewer';
 
 /** Bootstraps all systems, runs the loop and switches between menu, play and pause. */
 export class Game {
+  /** iOS speaks only after the first tap. */
+  private voiceUnlocked = false;
   state: GameState = 'loading';
   /** Set when the dragon model failed to load and the stand-in is used. */
   placeholder = false;
@@ -89,7 +92,13 @@ export class Game {
         }
         return ok;
       },
-      onAnyGesture: () => this.audio.unlock(),
+      onAnyGesture: () => {
+        this.audio.unlock();
+        if (!this.voiceUnlocked) {
+          this.voiceUnlocked = true;
+          voice.unlock();
+        }
+      },
       album: () => ({ ...this.adventure.director.album(), fun: funAlbum(this.adventure) }),
       onGuideTap: () => this.adventure?.director.remind(),
       onPhoto: () => this.adventure?.fun.photo.take(),

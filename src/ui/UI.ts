@@ -7,6 +7,7 @@ import { buildHelp, PhotoHud } from './hudExtras';
 import { EggPanel } from './EggPanel';
 import { SayBubble, Toasts } from './Toasts';
 import { T } from './strings';
+import { voice } from './Voice';
 
 export interface MenuState {
   canContinue: boolean;
@@ -72,6 +73,11 @@ export class UI {
     this.hint = el('div', 'hint hidden');
     this.toasts = el('div', 'toasts');
     this.toastQueue = new Toasts(this.toasts);
+    this.toastQueue.onShow = (text) => voice.say(text, 'news');
+    // A tap on the hint reads it again.
+    this.hint.addEventListener('pointerdown', () => {
+      if (this.hintText) voice.repeat(this.hintText);
+    });
     this.pauseBtn = el('button', 'pause-btn', '⏸');
     this.pauseBtn.setAttribute('aria-label', T.pause.title);
     this.pauseBtn.addEventListener('click', () => cb.onPause());
@@ -198,6 +204,7 @@ export class UI {
   }
 
   showMenu(state: MenuState): void {
+    voice.stop();
     this.menuState = state;
     this.menuButtons.cont.classList.toggle('hidden', !state.canContinue);
     this.menuButtons.free.classList.toggle('hidden', !state.canFreeFly);
@@ -216,6 +223,7 @@ export class UI {
   }
 
   showPause(): void {
+    voice.stop();
     this.show(this.pausePanel);
   }
 
@@ -260,6 +268,7 @@ export class UI {
     }
     if (text !== this.hintText) {
       this.hintText = text;
+      voice.say(text, 'hint');
       this.hint.textContent = text;
       this.hint.classList.remove('pop');
       void this.hint.offsetWidth;
@@ -382,6 +391,10 @@ export class UI {
   setSettings(s: Settings): void {
     this.settings = { ...s };
     this.toastQueue.pace = this.sayBubble.pace = s.textWait;
+    voice.enabled = s.readAloud;
+    voice.volume = s.muted ? 0 : Math.max(0.5, s.sfxVolume);
+    if (!s.readAloud || s.muted) voice.stop();
+    this.hint.classList.toggle('voiced', s.readAloud && voice.available);
   }
 
   private renderSettings(): void {

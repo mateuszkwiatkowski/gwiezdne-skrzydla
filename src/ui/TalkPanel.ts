@@ -2,6 +2,7 @@ import type { Puzzle, PuzzleCoach, PuzzleVisual } from '../interaction/puzzles';
 import { button, el } from './SettingsPanel';
 import { T } from './strings';
 import './talk.css';
+import { voice } from './Voice';
 
 export interface Speaker {
   icon: string;
@@ -63,6 +64,7 @@ export class TalkPanel {
   }
 
   close(): void {
+    voice.stop();
     this.panel.classList.add('hidden');
     this.setKeys(null);
   }
@@ -74,7 +76,15 @@ export class TalkPanel {
   }
 
   private head(s: Speaker, text: string): string {
-    return `<div class="talk-head"><span class="who-ic">${s.icon}</span><span class="who">${s.name}</span></div><div class="bubble">${text}</div>`;
+    const again = voice.available ? `<button class="say-again" aria-label="${T.talk.again}">🔊</button>` : '';
+    return `<div class="talk-head"><span class="who-ic">${s.icon}</span><span class="who">${s.name}</span>${again}</div><div class="bubble">${text}</div>`;
+  }
+
+  /** Show the head and bubble, read the line aloud, and let 🔊 read it again. */
+  private speak(s: Speaker, text: string, spoken = text): void {
+    this.panel.innerHTML = this.head(s, text);
+    voice.say(spoken, 'talk');
+    this.panel.querySelector('.say-again')?.addEventListener('click', () => voice.repeat(spoken));
   }
 
   /** Lines one after another, then a choice. Resolves with the chosen option's index. */
@@ -84,7 +94,7 @@ export class TalkPanel {
       let i = 0;
       const show = () => {
         const last = i >= lines.length - 1;
-        this.panel.innerHTML = this.head(s, lines[i]);
+        this.speak(s, lines[i]);
         const row = el('div', 'talk-options');
         const opts = last ? options : [{ label: T.talk.next, icon: '➡️', primary: true }];
         opts.forEach((o, k) => {
@@ -128,7 +138,7 @@ export class TalkPanel {
 
   private renderRiddle(s: Speaker, coach: PuzzleCoach, p: Puzzle, onRight: () => void, again: () => void, done: () => void): void {
     const R = T.riddle;
-    this.panel.innerHTML = this.head(s, p.story ?? R.ask);
+    this.speak(s, p.story ?? R.ask, p.say ?? (p.story ?? `${R.ask} ${p.prompt}`));
     const body = el('div', 'riddle');
     if (p.kind !== 'story') body.appendChild(el('div', 'prompt', p.prompt.replace('?', '<span class="q">?</span>').replace('□', '<span class="q">□</span>')));
     const vis = el('div', 'visual' + (p.showVisual ? '' : ' hidden'), p.visual ? visualHtml(p.visual) : '');
@@ -149,6 +159,7 @@ export class TalkPanel {
       this.sfx.right();
       onRight();
       this.panel.querySelector('.bubble')!.innerHTML = R.right(p.answer);
+      voice.say(R.right(p.answer), 'talk');
       body.classList.add('solved');
       vis.classList.remove('hidden');
       answers.innerHTML = '';
@@ -170,6 +181,7 @@ export class TalkPanel {
       this.sfx.wrong();
       this.panel.querySelector('.bubble')!.innerHTML = R.almost;
       hint.textContent = p.hint;
+      voice.say(`${R.almost} ${p.hint}`, 'talk');
       hint.classList.remove('hidden');
       if (p.visual) vis.classList.remove('hidden');
     };

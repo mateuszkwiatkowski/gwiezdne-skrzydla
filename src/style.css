@@ -393,6 +393,15 @@ details.parent .btn {
   text-align: center;
   box-shadow: var(--shadow);
 }
+.hud > .hint.voiced {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.hint.voiced::after {
+  content: ' 🔊';
+  font-size: 0.65em;
+  opacity: 0.55;
+}
 .hint.pop {
   animation: pop 0.5s ease;
 }

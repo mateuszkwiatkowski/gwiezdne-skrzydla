@@ -25,6 +25,7 @@ export function funAlbum(a: Adventure): AlbumFun {
     sea: SEA_CREATURES.map((c) => ({ icon: T.fun.sea.icons[c], name: T.fun.sea.names[c], seen: f.sea.seen.includes(c) })),
     caught: f.sea.caught,
     tricks: f.tricks,
+    baths: f.baths,
     photos: Object.entries(PHOTO_SUBJECTS).map(([key, s]) => ({ key, label: a.fun.photo.label(key), icon: s.icon, img: f.photos[key] ?? null })),
   };
 }

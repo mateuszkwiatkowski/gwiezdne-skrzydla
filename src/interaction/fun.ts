@@ -9,6 +9,7 @@ import { WeatherFun } from './WeatherFun';
 import { WinterFun } from './WinterFun';
 import { SeaFun } from './SeaFun';
 import { TrickFun } from './TrickFun';
+import { CareFun } from './CareFun';
 
 /** Everything added after the island adventure, plugged into the adventure (see `Extras`). */
 export function setupFun(a: Adventure) {
@@ -23,6 +24,7 @@ export function setupFun(a: Adventure) {
     santa: a.extras.add(new SantaFlyby(a)),
     winter: a.extras.add(new WinterFun(a)),
     egg: a.extras.add(new EggStory(a)),
+    care: a.extras.add(new CareFun(a)),
     // Next to Wicherek his ring flight wins over hide-and-seek (offered anywhere near Węgielek).
     rings: a.extras.add(new RingFlight(a)),
     hideSeek: a.extras.add(new HideSeek(a)),

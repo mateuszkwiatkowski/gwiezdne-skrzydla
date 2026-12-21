@@ -44,6 +44,8 @@ export interface FunSnapshot {
   sea: { seen: SeaCreature[]; caught: number };
   /** Tricks flown in the air (loops, barrel rolls). */
   tricks: number;
+  /** Baths in the lagoon (scrubbed and brushed). */
+  baths: number;
 }
 
 export function defaultEgg(): EggSave {
@@ -51,7 +53,7 @@ export function defaultEgg(): EggSave {
 }
 
 export function defaultFun(): FunSnapshot {
-  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0 };
+  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0, baths: 0 };
 }
 
 const ids = (v: unknown): DragonId[] => (Array.isArray(v) ? DRAGON_IDS.filter((id) => (v as unknown[]).includes(id)) : []);
@@ -99,5 +101,6 @@ export function migrateFun(raw: unknown): FunSnapshot {
     photos,
     sea: { seen: SEA_CREATURES.filter((c) => Array.isArray(sea.seen) && sea.seen.includes(c)), caught: count(sea.caught) },
     tricks: count(r.tricks),
+    baths: count(r.baths),
   };
 }

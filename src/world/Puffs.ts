@@ -1,7 +1,7 @@
 import { BufferAttribute, BufferGeometry, Color, NormalBlending, Points, ShaderMaterial, Vector3 } from 'three';
 import { softDot } from '../render/materials';
 
-export type PuffKind = 'sneeze' | 'splash' | 'hearts' | 'sparkle' | 'sparks' | 'stardust' | 'spout' | 'trail';
+export type PuffKind = 'sneeze' | 'splash' | 'hearts' | 'sparkle' | 'sparks' | 'stardust' | 'spout' | 'trail' | 'bubbles';
 
 interface Style {
   colors: string[];
@@ -23,6 +23,8 @@ const STYLES: Record<PuffKind, Style> = {
   sparkle: { colors: ['#ffe08a', '#fff4c8', '#ffd060'], count: 20, speed: 1.6, up: 1.2, gravity: 0.6, life: 1.2, size: 0.35, spread: 1 },
   // The glittering trail behind Santa's sleigh.
   stardust: { colors: ['#ffe08a', '#ffffff', '#ffd060', '#bfe8ff'], count: 3, speed: 0.4, up: -0.3, gravity: 0.4, life: 2.2, size: 0.5, spread: 1.4 },
+  // Soap bubbles from the sponge, floating up slowly.
+  bubbles: { colors: ['#ffffff', '#d8f4ff', '#ffd8f4', '#e8ffd8'], count: 14, speed: 0.6, up: 1, gravity: -0.25, life: 2.6, size: 0.7, spread: 1 },
   // A whale's fountain: a tall white plume that falls back as spray.
   spout: { colors: ['#ffffff', '#e6f6ff', '#bfe6ff'], count: 46, speed: 0.9, up: 9.5, gravity: 7.5, life: 1.9, size: 0.75, spread: 0.6 },
   // The glittering trail of a trick in the air (loop, barrel roll).

@@ -63,3 +63,13 @@ describe('tricks in the air', async () => {
     expect(TRICK_TIME.roll).toBeLessThan(TRICK_TIME.loop);
   });
 });
+
+describe('bath time', async () => {
+  const { careStep, SCRUBS, BRUSHES } = await import('../../src/interaction/CareFun');
+  it('scrubs first, then brushes, then it is done', () => {
+    const steps = Array.from({ length: SCRUBS + BRUSHES + 1 }, (_, i) => careStep(i));
+    expect(steps.slice(0, SCRUBS).every((s) => s === 'scrub')).toBe(true);
+    expect(steps.slice(SCRUBS, SCRUBS + BRUSHES).every((s) => s === 'brush')).toBe(true);
+    expect(steps.at(-1)).toBeNull();
+  });
+});

@@ -142,6 +142,15 @@ export const FUN_TEXT = {
     higher: 'Wyżej! Sztuczki robimy wysoko w górze.',
     first: (dragon: string) => `Hura! ${dragon} umie robić sztuczki! Smoczki też spróbują.`,
   },
+  care: {
+    bath: 'Wykąp smoka',
+    scrub: 'Szoruj',
+    brush: 'Wyczesz',
+    start: (dragon: string) => `Kąpiel! ${dragon} uwielbia bańki.`,
+    shake: (dragon: string) => `Brrr! ${dragon} otrzepuje się z wody. Ale chlapie!`,
+    shiny: (dragon: string) => `${dragon} lśni jak gwiazdka! Dziękuje za kąpiel.`,
+    hintBrush: 'Teraz wyczesz łuski szczotką 🪮',
+  },
   seasons: SEASON_NEWS,
   seasonSub: 'Nowa pora roku',
   mounts: {
@@ -161,6 +170,7 @@ export const FUN_TEXT = {
     rings: 'Lot przez obręcze z Wicherkiem',
     sea: 'Mieszkańcy morza',
     tricks: 'Smocze sztuczki w powietrzu',
+    baths: 'Kąpiele w lagunie',
     photos: (n: number, all: number) => `Zdjęcia 📷 ${n} / ${all}`,
   },
 };

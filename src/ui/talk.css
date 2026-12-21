@@ -501,3 +501,50 @@
 .wear-item.on {
   outline: 5px solid #ffb020;
 }
+
+/* Drawing a constellation: tap stars to join them. */
+.panel.stars {
+  z-index: 30;
+  width: min(980px, 96vw);
+  text-align: center;
+  background: rgba(14, 20, 48, 0.92);
+  color: #f4f0ff;
+}
+.panel.stars h2,
+.panel.stars .egg-q {
+  color: #f4f0ff;
+}
+.star-sky {
+  margin: 10px 0 14px;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 120%, #2b3a7a 0%, #10173a 70%);
+  touch-action: none;
+}
+.star-sky svg {
+  display: block;
+  width: 100%;
+  height: min(52vh, 560px);
+}
+.star-sky line {
+  stroke: #ffd76a;
+  stroke-width: 0.7;
+  stroke-linecap: round;
+}
+.star-sky .star {
+  cursor: pointer;
+}
+.star-sky .hit {
+  fill: transparent;
+}
+.star-sky .glow {
+  fill: rgba(255, 240, 190, 0.25);
+}
+.star-sky .dot {
+  fill: #fffbe8;
+}
+.star-sky .star.on .glow {
+  fill: rgba(255, 210, 90, 0.75);
+}
+.star-sky .star.on .dot {
+  fill: #ffd34a;
+}

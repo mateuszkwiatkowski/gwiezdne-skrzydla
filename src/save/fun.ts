@@ -7,6 +7,7 @@ import { cleanName } from '../core/text';
 import { DRAGON_IDS, type DragonId } from '../interaction/IslandQuest';
 import { SEA_CREATURES, type SeaCreature } from '../interaction/sea';
 import { DEN_SLOTS, isDeco, isWear, TREASURES, type DecoId, type TreasureId, type WearId } from '../interaction/treasures';
+import { type Link, type MyConstellation, REGIONS, type Star, STARS_PER_REGION } from '../interaction/starDrawing';
 
 export type EggStage = 'hidden' | 'carried' | 'warming' | 'hatched';
 
@@ -51,6 +52,8 @@ export interface FunSnapshot {
   treasures: TreasureId[];
   den: (DecoId | null)[];
   worn: Record<string, WearId>;
+  /** Constellations the girl drew in the night sky. */
+  stars: MyConstellation[];
 }
 
 export function defaultEgg(): EggSave {
@@ -58,7 +61,7 @@ export function defaultEgg(): EggSave {
 }
 
 export function defaultFun(): FunSnapshot {
-  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0, baths: 0, treasures: [], den: Array(DEN_SLOTS).fill(null), worn: {} };
+  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0, baths: 0, treasures: [], den: Array(DEN_SLOTS).fill(null), worn: {}, stars: [] };
 }
 
 const ids = (v: unknown): DragonId[] => (Array.isArray(v) ? DRAGON_IDS.filter((id) => (v as unknown[]).includes(id)) : []);
@@ -66,6 +69,26 @@ const count = (v: unknown, max = 9999): number => (typeof v === 'number' && Numb
 
 /** At most this many photos are kept (thumbnails are about 10 KB each). */
 export const MAX_PHOTOS = 24;
+
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+
+/** Drawn constellations: one per patch of sky, stars as [azimuth, elevation], lines between them. */
+function migrateStars(raw: unknown): MyConstellation[] {
+  if (!Array.isArray(raw)) return [];
+  const out: MyConstellation[] = [];
+  for (const c of raw.slice(0, REGIONS)) {
+    if (!c || typeof c !== 'object') continue;
+    const o = c as Record<string, unknown>;
+    const stars = Array.isArray(o.stars) ? o.stars.filter((s): s is Star => Array.isArray(s) && s.length === 2 && finite(s[0]) && finite(s[1])).slice(0, STARS_PER_REGION) : [];
+    const links = Array.isArray(o.links)
+      ? o.links.filter((l): l is Link => Array.isArray(l) && l.length === 2 && l.every((i) => Number.isInteger(i) && i >= 0 && i < stars.length))
+      : [];
+    const region = Number.isInteger(o.region) ? (o.region as number) : -1;
+    if (region < 0 || region >= REGIONS || links.length < 1 || out.some((x) => x.region === region)) continue;
+    out.push({ region, stars, links, name: cleanName(o.name) || '⭐' });
+  }
+  return out;
+}
 
 export function migrateFun(raw: unknown): FunSnapshot {
   const base = defaultFun();
@@ -118,5 +141,6 @@ export function migrateFun(raw: unknown): FunSnapshot {
         ([k, v]) => (k === 'baby' || (DRAGON_IDS as readonly string[]).includes(k)) && typeof v === 'string' && isWear(v) && treasures.includes(v),
       ),
     ) as Record<string, WearId>,
+    stars: migrateStars(r.stars),
   };
 }

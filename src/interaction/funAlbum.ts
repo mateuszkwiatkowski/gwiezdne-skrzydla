@@ -28,6 +28,7 @@ export function funAlbum(a: Adventure): AlbumFun {
     tricks: f.tricks,
     baths: f.baths,
     treasures: f.treasures.length,
+    stars: f.stars.map((c) => c.name),
     treasuresTotal: TREASURES.length,
     photos: Object.entries(PHOTO_SUBJECTS).map(([key, s]) => ({ key, label: a.fun.photo.label(key), icon: s.icon, img: f.photos[key] ?? null })),
   };

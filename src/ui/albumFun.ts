@@ -21,6 +21,7 @@ export interface AlbumFun {
   baths: number;
   treasures: number;
   treasuresTotal: number;
+  stars: string[];
   photos: { key: string; label: string; icon: string; img: string | null }[];
 }
 
@@ -56,6 +57,7 @@ export function funSection(d: AlbumFun): HTMLElement {
   box.appendChild(row(d.tricks > 0, '💫', T.fun.albumFun.tricks, `<span class="gems">💫 ${d.tricks}</span>`));
   box.appendChild(row(d.baths > 0, '🫧', T.fun.albumFun.baths, `<span class="gems">🫧 ${d.baths}</span>`));
   box.appendChild(row(d.treasures > 0, '🏡', T.fun.albumFun.treasures, `<span class="gems">✨ ${d.treasures} / ${d.treasuresTotal}</span>`));
+  box.appendChild(row(d.stars.length > 0, '⭐', T.fun.albumFun.stars, d.stars.length ? `<span class="gems">${d.stars.map(esc).join(', ')}</span>` : ''));
 
   box.appendChild(el('h3', '', T.fun.albumFun.photos(d.photos.filter((p) => p.img).length, d.photos.length)));
   const grid = el('div', 'photo-grid');

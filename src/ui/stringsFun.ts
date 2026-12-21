@@ -208,6 +208,17 @@ export const FUN_TEXT = {
     done: 'Gotowe',
     empty: 'Szafa jest jeszcze pusta. Poszukaj skarbów na wyspach ✨',
   },
+  stars: {
+    look: 'Patrz w gwiazdy',
+    title: 'Narysuj gwiazdozbiór',
+    how: 'Stuknij gwiazdę, a potem następną: połączy je linia.',
+    more: 'Pięknie! Łącz dalej albo stuknij „Gotowe”.',
+    undo: 'Cofnij',
+    done: 'Gotowe',
+    later: 'Nie teraz',
+    nameTitle: 'Jak się nazywa?',
+    made: (name: string) => `Nowy gwiazdozbiór na niebie: ${name}!`,
+  },
   seasons: SEASON_NEWS,
   seasonSub: 'Nowa pora roku',
   mounts: {
@@ -229,6 +240,7 @@ export const FUN_TEXT = {
     tricks: 'Smocze sztuczki w powietrzu',
     baths: 'Kąpiele w lagunie',
     treasures: 'Skarby w smoczym legowisku',
+    stars: 'Moje gwiazdozbiory',
     photos: (n: number, all: number) => `Zdjęcia 📷 ${n} / ${all}`,
   },
 };

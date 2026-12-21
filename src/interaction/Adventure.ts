@@ -46,7 +46,8 @@ export type PlayMode =
   | 'finale'
   | 'talk'
   | 'cave'
-  | 'festival';
+  | 'festival'
+  | 'stars';
 
 export interface AdventureDeps {
   world: World;
@@ -206,6 +207,9 @@ export class Adventure {
         break;
       case 'festival':
         this.islands.festival.update(dt);
+        break;
+      case 'stars':
+        this.fun.stars.updateScene(dt);
         break;
       default:
         this.flightScenes.update(dt, input);

@@ -101,3 +101,31 @@ describe('treasures and the den', async () => {
     expect(f.worn).toEqual({ wegielek: 'crown' });
   });
 });
+
+describe('drawing a constellation', async () => {
+  const { regionStars, tapStar, compact, nextRegion, REGIONS, STARS_PER_REGION } = await import('../../src/interaction/starDrawing');
+  it('each patch of sky has well spread stars, the same every time, away from the dragon in the north', () => {
+    for (let r = 0; r < REGIONS; r++) {
+      const s = regionStars(r);
+      expect(s).toHaveLength(STARS_PER_REGION);
+      expect(regionStars(r)).toEqual(s);
+      for (const [az] of s) expect(((az % 360) + 360) % 360).toBeGreaterThan(30);
+    }
+  });
+  it('tapping stars draws lines one after another, without doubles', () => {
+    let st = tapStar([], null, 0);
+    st = tapStar(st.links, st.picked, 3);
+    st = tapStar(st.links, st.picked, 5);
+    st = tapStar(st.links, st.picked, 3);
+    expect(st.links).toEqual([[0, 3], [3, 5]]);
+    expect(tapStar(st.links, 3, 3).picked).toBeNull();
+  });
+  it('keeps only the joined stars, and fills the sky patch by patch', () => {
+    const stars = regionStars(2);
+    const c = compact(stars, [[4, 9], [9, 1]], 2, 'Łódka');
+    expect(c.stars).toEqual([stars[1], stars[4], stars[9]]);
+    expect(c.links).toEqual([[1, 2], [2, 0]]);
+    expect(nextRegion([c])).toBe(0);
+    expect(nextRegion(Array.from({ length: REGIONS }, (_, i) => ({ ...c, region: i })))).toBe(0);
+  });
+});

@@ -11,6 +11,7 @@ import { SeaFun } from './SeaFun';
 import { TrickFun } from './TrickFun';
 import { CareFun } from './CareFun';
 import { DenFun } from './DenFun';
+import { StarFun } from './StarFun';
 
 /** Everything added after the island adventure, plugged into the adventure (see `Extras`). */
 export function setupFun(a: Adventure) {
@@ -27,6 +28,7 @@ export function setupFun(a: Adventure) {
     egg: a.extras.add(new EggStory(a)),
     care: a.extras.add(new CareFun(a)),
     den: a.extras.add(new DenFun(a)),
+    stars: a.extras.add(new StarFun(a)),
     // Next to Wicherek his ring flight wins over hide-and-seek (offered anywhere near Węgielek).
     rings: a.extras.add(new RingFlight(a)),
     hideSeek: a.extras.add(new HideSeek(a)),

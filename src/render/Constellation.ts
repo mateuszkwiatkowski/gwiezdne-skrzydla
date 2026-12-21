@@ -23,13 +23,17 @@ const LINES: Array<[number, number]> = [
   [3, 10], [10, 11], [10, 12],
 ];
 
-function dir(az: number, el: number, r: number): Vector3 {
+/** A direction in the sky ([azimuth°, elevation°], 0° = north) at distance `r`. */
+export function skyDir(az: number, el: number, r: number): Vector3 {
   const a = (az * Math.PI) / 180;
   const e = (el * Math.PI) / 180;
   return new Vector3(Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r, -Math.cos(a) * Math.cos(e) * r);
 }
 
-/** The reward for collecting every star shard; shines brightest at night. */
+/**
+ * Stars joined by lines in the sky (around the camera, so they stay put like real stars). The
+ * dragon one is the reward for collecting every star shard; the girl can draw her own, too.
+ */
 export class Constellation {
   readonly group = new Group();
   private pointsMat: PointsMaterial;
@@ -37,15 +41,15 @@ export class Constellation {
   private level = 0;
   enabled = false;
 
-  constructor() {
+  constructor(stars: ReadonlyArray<readonly [number, number]> = STARS, links: ReadonlyArray<readonly [number, number]> = LINES, color = '#ffd76a', private lineAlpha = 0.45) {
     const R = 850;
-    const pos = STARS.flatMap(([a, e]) => dir(a, e, R).toArray());
+    const pos = stars.flatMap(([a, e]) => skyDir(a, e, R).toArray());
     const pg = new BufferGeometry();
     pg.setAttribute('position', new Float32BufferAttribute(pos, 3));
     this.pointsMat = new PointsMaterial({ color: '#fff2c0', size: 28, map: softDot(), transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false });
     const lg = new BufferGeometry();
-    lg.setAttribute('position', new Float32BufferAttribute(LINES.flatMap(([a, b]) => [...pos.slice(a * 3, a * 3 + 3), ...pos.slice(b * 3, b * 3 + 3)]), 3));
-    this.lineMat = new LineBasicMaterial({ color: '#ffd76a', transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false });
+    lg.setAttribute('position', new Float32BufferAttribute(links.flatMap(([a, b]) => [...pos.slice(a * 3, a * 3 + 3), ...pos.slice(b * 3, b * 3 + 3)]), 3));
+    this.lineMat = new LineBasicMaterial({ color, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false });
     const pts = new Points(pg, this.pointsMat);
     const lines = new LineSegments(lg, this.lineMat);
     pts.frustumCulled = lines.frustumCulled = false;
@@ -60,6 +64,6 @@ export class Constellation {
     this.group.position.copy(cam);
     const sky = 0.25 + 0.75 * starsVisibility;
     this.pointsMat.opacity = this.level * sky * (0.85 + 0.15 * Math.sin(time * 2));
-    this.lineMat.opacity = this.level * sky * 0.45;
+    this.lineMat.opacity = this.level * sky * this.lineAlpha;
   }
 }

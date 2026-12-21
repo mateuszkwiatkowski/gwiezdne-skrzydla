@@ -9,6 +9,7 @@ import { SayBubble, Toasts } from './Toasts';
 import { T } from './strings';
 import { voice } from './Voice';
 import { WardrobePanel } from './WardrobePanel';
+import { StarPanel } from './StarPanel';
 
 export interface MenuState {
   canContinue: boolean;
@@ -48,6 +49,7 @@ export class UI {
   readonly talk: TalkPanel;
   readonly egg: EggPanel;
   readonly wardrobe: WardrobePanel;
+  readonly stars: StarPanel;
   readonly photo: PhotoHud;
   private counterTimer = 0;
   private confirmPanel: HTMLDivElement;
@@ -181,6 +183,7 @@ export class UI {
     this.talk = new TalkPanel(root, cb.sfx);
     this.egg = new EggPanel(root);
     this.wardrobe = new WardrobePanel(root);
+    this.stars = new StarPanel(root);
 
     this.fadeEl = el('div', 'fade');
     root.appendChild(this.fadeEl);

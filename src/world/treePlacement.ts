@@ -46,6 +46,7 @@ function mainTrees(hm: Heightmap, amount: number): TreeInstance[] {
   const out: TreeInstance[] = [];
   const keepClear: Array<[V2, number]> = [
     [POI.spawn, 30],
+    [POI.den, 22],
     [POI.dragonRest, 26],
     [POI.boat, 12],
     [POI.basketLagoon, 8],

@@ -6,6 +6,7 @@ import { cleanName } from '../core/text';
  */
 import { DRAGON_IDS, type DragonId } from '../interaction/IslandQuest';
 import { SEA_CREATURES, type SeaCreature } from '../interaction/sea';
+import { DEN_SLOTS, isDeco, isWear, TREASURES, type DecoId, type TreasureId, type WearId } from '../interaction/treasures';
 
 export type EggStage = 'hidden' | 'carried' | 'warming' | 'hatched';
 
@@ -46,6 +47,10 @@ export interface FunSnapshot {
   tricks: number;
   /** Baths in the lagoon (scrubbed and brushed). */
   baths: number;
+  /** Treasures found around the islands, what lies on each place in the den, and who wears what. */
+  treasures: TreasureId[];
+  den: (DecoId | null)[];
+  worn: Record<string, WearId>;
 }
 
 export function defaultEgg(): EggSave {
@@ -53,7 +58,7 @@ export function defaultEgg(): EggSave {
 }
 
 export function defaultFun(): FunSnapshot {
-  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0, baths: 0 };
+  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0, baths: 0, treasures: [], den: Array(DEN_SLOTS).fill(null), worn: {} };
 }
 
 const ids = (v: unknown): DragonId[] => (Array.isArray(v) ? DRAGON_IDS.filter((id) => (v as unknown[]).includes(id)) : []);
@@ -82,6 +87,7 @@ export function migrateFun(raw: unknown): FunSnapshot {
     flies: e.flies === true,
   };
   const sea = (r.sea ?? {}) as Record<string, unknown> & { seen?: unknown[] };
+  const treasures = TREASURES.map((t) => t.id).filter((id) => Array.isArray(r.treasures) && r.treasures.includes(id));
   const photos: Record<string, string> = {};
   if (r.photos && typeof r.photos === 'object') {
     for (const [k, v] of Object.entries(r.photos as Record<string, unknown>).slice(0, MAX_PHOTOS)) {
@@ -102,5 +108,15 @@ export function migrateFun(raw: unknown): FunSnapshot {
     sea: { seen: SEA_CREATURES.filter((c) => Array.isArray(sea.seen) && sea.seen.includes(c)), caught: count(sea.caught) },
     tricks: count(r.tricks),
     baths: count(r.baths),
+    treasures,
+    den: Array.from({ length: DEN_SLOTS }, (_, i) => {
+      const d = Array.isArray(r.den) ? r.den[i] : null;
+      return typeof d === 'string' && isDeco(d) && treasures.includes(d) ? d : null;
+    }).map((d, i, all) => (d && all.indexOf(d) === i ? d : null)),
+    worn: Object.fromEntries(
+      Object.entries((r.worn ?? {}) as Record<string, unknown>).filter(
+        ([k, v]) => (k === 'baby' || (DRAGON_IDS as readonly string[]).includes(k)) && typeof v === 'string' && isWear(v) && treasures.includes(v),
+      ),
+    ) as Record<string, WearId>,
   };
 }

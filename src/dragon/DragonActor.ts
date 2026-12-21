@@ -39,6 +39,8 @@ export class DragonActor {
   readonly animator: DragonAnimator;
   readonly seat: Object3D;
   readonly mouth: Object3D;
+  /** Top of the head (hats, flower crowns). */
+  readonly crown: Object3D;
   /** At the base of the neck (scarves). */
   readonly neck: Object3D;
   yaw = 0;
@@ -106,6 +108,9 @@ export class DragonActor {
     // Where a winter scarf sits: the base of the neck, model axes.
     const nb = this.poser.bone('neck1');
     this.neck = this.attach('neck1', nb ? nb.getWorldPosition(new Vector3()) : new Vector3(0, 1.2, 0.9), model);
+    // Where a hat or a flower crown sits: on top of the head, between the horns.
+    const hb = this.poser.bone('head');
+    this.crown = this.attach('head', (hb ? hb.getWorldPosition(new Vector3()) : new Vector3(0, 1.6, 1.4)).add(new Vector3(0, 0.36, -0.05)), model);
     this.setSize(size);
   }
 
@@ -126,7 +131,7 @@ export class DragonActor {
     this.seat.scale.setScalar(1 / s);
   }
 
-  private attach(role: 'chest' | 'jaw' | 'neck1', modelPos: Vector3, model: Object3D): Object3D {
+  private attach(role: 'chest' | 'jaw' | 'neck1' | 'head', modelPos: Vector3, model: Object3D): Object3D {
     const holder = new Group();
     const bone = this.poser.bone(role) ?? model;
     model.updateMatrixWorld(true);

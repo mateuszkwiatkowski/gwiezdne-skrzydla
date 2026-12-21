@@ -30,6 +30,8 @@ export const POI = {
   cliffCentre: [230, -250] as V2,
   cliffAngle: -0.83,
   valley: [0, 60] as V2,
+  /** The dragon's den: a cosy nest in the meadow north of the beach. */
+  den: [40, 250] as V2,
 };
 
 /** Polyline paths (walking trails), coloured into the terrain. */

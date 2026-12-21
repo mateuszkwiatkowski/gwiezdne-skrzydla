@@ -73,3 +73,31 @@ describe('bath time', async () => {
     expect(steps.at(-1)).toBeNull();
   });
 });
+
+describe('treasures and the den', async () => {
+  const { nextDeco, TREASURES, WEAR_IDS, DECO_IDS } = await import('../../src/interaction/treasures');
+  it('hides every treasure once, half to wear and half for the den', () => {
+    expect(new Set(TREASURES.map((t) => t.id)).size).toBe(TREASURES.length);
+    expect(TREASURES.filter((t) => t.kind === 'wear').map((t) => t.id).sort()).toEqual([...WEAR_IDS].sort());
+    expect(TREASURES.filter((t) => t.kind === 'deco').map((t) => t.id).sort()).toEqual([...DECO_IDS].sort());
+  });
+  it('a tap on a place puts the next free decoration there, then clears it', () => {
+    const found = ['shell', 'lantern', 'crown'];
+    const placed: (null | 'shell' | 'lantern')[] = [null, null, null, null, null, null];
+    expect(nextDeco(found, placed, 0)).toBe('shell');
+    placed[0] = 'shell';
+    expect(nextDeco(found, placed, 1)).toBe('lantern');
+    expect(nextDeco(found, placed, 0)).toBe('lantern');
+    placed[1] = 'lantern';
+    // Nothing else free: the shell's place clears.
+    expect(nextDeco(found, placed, 0)).toBeNull();
+    expect(nextDeco([], [null, null, null, null, null, null], 2)).toBeNull();
+  });
+  it('the save keeps only found things in the den and on the dragons', async () => {
+    const { migrateFun } = await import('../../src/save/fun');
+    const f = migrateFun({ treasures: ['shell', 'crown', 'nope'], den: ['shell', 'shell', 'lantern'], worn: { wegielek: 'crown', kropka: 'hat', nobody: 'crown' } });
+    expect(f.treasures).toEqual(['shell', 'crown']);
+    expect(f.den).toEqual(['shell', null, null, null, null, null]);
+    expect(f.worn).toEqual({ wegielek: 'crown' });
+  });
+});

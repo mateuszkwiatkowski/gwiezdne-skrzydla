@@ -454,3 +454,50 @@
   font-size: 38px;
   opacity: 0.5;
 }
+
+/* The dragons' wardrobe: pick a dragon, then something to wear. */
+.panel.wardrobe {
+  z-index: 30;
+  width: min(860px, 94vw);
+  text-align: center;
+}
+.wear-who {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.wear-dragon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 96px;
+  min-height: 64px;
+  padding: 8px;
+  border: 4px solid transparent;
+  border-radius: 22px;
+  background: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1d2a4a;
+  cursor: pointer;
+}
+.wear-dragon .portrait svg {
+  width: 72px;
+  height: 72px;
+}
+.wear-dragon.on {
+  border-color: #ffb020;
+  box-shadow: 0 0 0 4px rgba(255, 176, 32, 0.3);
+}
+.wear-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.wear-item.on {
+  outline: 5px solid #ffb020;
+}

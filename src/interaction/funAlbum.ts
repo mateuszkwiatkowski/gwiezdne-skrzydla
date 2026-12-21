@@ -1,3 +1,4 @@
+import { TREASURES } from './treasures';
 import { BABY_PALETTES } from '../dragon/DragonMaterials';
 import type { AlbumFun } from '../ui/albumFun';
 import type { Adventure } from './Adventure';
@@ -26,6 +27,8 @@ export function funAlbum(a: Adventure): AlbumFun {
     caught: f.sea.caught,
     tricks: f.tricks,
     baths: f.baths,
+    treasures: f.treasures.length,
+    treasuresTotal: TREASURES.length,
     photos: Object.entries(PHOTO_SUBJECTS).map(([key, s]) => ({ key, label: a.fun.photo.label(key), icon: s.icon, img: f.photos[key] ?? null })),
   };
 }

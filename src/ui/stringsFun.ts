@@ -2,6 +2,7 @@
 import type { SeasonName } from '../world/season';
 import { callName, genitive } from './polish';
 import type { SeaCreature } from '../interaction/sea';
+import type { TreasureId, WearId } from '../interaction/treasures';
 
 /** What the photos in the album can show (dragons are shown under their current names). */
 const PHOTO_SUBJECTS: Record<string, { label: string; icon: string }> = {
@@ -151,6 +152,62 @@ export const FUN_TEXT = {
     shiny: (dragon: string) => `${dragon} lśni jak gwiazdka! Dziękuje za kąpiel.`,
     hintBrush: 'Teraz wyczesz łuski szczotką 🪮',
   },
+  treasures: {
+    names: {
+      crown: 'wianek z kwiatów',
+      bow: 'kokardę',
+      hat: 'słomkowy kapelusz',
+      star: 'gwiezdną spinkę',
+      necklace: 'naszyjnik z muszelek',
+      flower: 'kwiatek za ucho',
+      shell: 'wielką muszlę',
+      crystal: 'świecące kryształy',
+      lantern: 'lampion',
+      cushion: 'miękką poduszkę',
+      flowers: 'doniczkę z kwiatami',
+      starlamp: 'gwiezdną lampkę',
+    } as Record<TreasureId, string>,
+    icons: {
+      crown: '🌸',
+      bow: '🎀',
+      hat: '👒',
+      star: '⭐',
+      necklace: '🐚',
+      flower: '🌼',
+      shell: '🐚',
+      crystal: '💎',
+      lantern: '🏮',
+      cushion: '🛋️',
+      flowers: '🪴',
+      starlamp: '🌟',
+    } as Record<TreasureId, string>,
+    /** What the wardrobe buttons say (the names above fit "Znalazłaś …"). */
+    labels: {
+      crown: 'Wianek z kwiatów',
+      bow: 'Kokarda',
+      hat: 'Słomkowy kapelusz',
+      star: 'Gwiezdna spinka',
+      necklace: 'Naszyjnik z muszelek',
+      flower: 'Kwiatek za ucho',
+    } as Record<WearId, string>,
+    open: 'Otwórz skrzyneczkę',
+    foundWear: (what: string) => `Skarb! Znalazłaś ${what}. Leży w smoczej szafie w legowisku 🎀`,
+    foundDeco: (what: string) => `Skarb! Znalazłaś ${what}. Połóż to w smoczym legowisku 🏡`,
+    count: (n: number, all: number) => `Skarby: ${n} / ${all}`,
+    all: 'Wszystkie skarby znalezione! Legowisko jest najpiękniejsze na świecie.',
+    put: (what: string) => `Połóż ${what}`,
+    clear: 'Zabierz',
+    hintEmpty: 'To smocze legowisko. Szukaj skarbów na wyspach (strzałka pokaże ✨) i urządź je!',
+    hintPlace: 'Stań na kamyku przy gnieździe i połóż tam skarb ✋',
+  },
+  wardrobe: {
+    title: 'Smocza szafa',
+    who: 'Kogo przebieramy?',
+    what: 'Co założy?',
+    nothing: 'Nic',
+    done: 'Gotowe',
+    empty: 'Szafa jest jeszcze pusta. Poszukaj skarbów na wyspach ✨',
+  },
   seasons: SEASON_NEWS,
   seasonSub: 'Nowa pora roku',
   mounts: {
@@ -171,6 +228,7 @@ export const FUN_TEXT = {
     sea: 'Mieszkańcy morza',
     tricks: 'Smocze sztuczki w powietrzu',
     baths: 'Kąpiele w lagunie',
+    treasures: 'Skarby w smoczym legowisku',
     photos: (n: number, all: number) => `Zdjęcia 📷 ${n} / ${all}`,
   },
 };

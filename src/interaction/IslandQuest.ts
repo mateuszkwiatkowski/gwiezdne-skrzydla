@@ -131,6 +131,12 @@ export class IslandQuest {
     this.events.push({ kind: 'fish', total: this.s.fish });
   }
 
+  /** The dragon caught a fish skimming the sea: one more in the basket. */
+  catchFish(): void {
+    this.s.fish = Math.min(99, this.s.fish + 1);
+    this.events.push({ kind: 'fish', total: this.s.fish });
+  }
+
   get hasFish(): boolean {
     return this.s.fish > 0;
   }

@@ -5,6 +5,7 @@ import { cleanName } from '../core/text';
  * and the photo album. Validated and upgraded like the rest of the save.
  */
 import { DRAGON_IDS, type DragonId } from '../interaction/IslandQuest';
+import { SEA_CREATURES, type SeaCreature } from '../interaction/sea';
 
 export type EggStage = 'hidden' | 'carried' | 'warming' | 'hatched';
 
@@ -39,6 +40,10 @@ export interface FunSnapshot {
   rings: number;
   /** Photo thumbnails by subject (small JPEG data URLs). */
   photos: Record<string, string>;
+  /** Who was met at sea, and fish the dragon caught skimming the waves. */
+  sea: { seen: SeaCreature[]; caught: number };
+  /** Tricks flown in the air (loops, barrel rolls). */
+  tricks: number;
 }
 
 export function defaultEgg(): EggSave {
@@ -46,7 +51,7 @@ export function defaultEgg(): EggSave {
 }
 
 export function defaultFun(): FunSnapshot {
-  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {} };
+  return { gifts: { found: [], given: [] }, snowmen: 0, egg: defaultEgg(), feathers: [], rainbow: false, santaSeen: 0, santaGift: 'none', hideSeek: 0, rings: 0, photos: {}, sea: { seen: [], caught: 0 }, tricks: 0 };
 }
 
 const ids = (v: unknown): DragonId[] => (Array.isArray(v) ? DRAGON_IDS.filter((id) => (v as unknown[]).includes(id)) : []);
@@ -74,6 +79,7 @@ export function migrateFun(raw: unknown): FunSnapshot {
     lastDay: typeof e.lastDay === 'string' && /^\d{4}-\d\d-\d\d$/.test(e.lastDay) ? e.lastDay : '',
     flies: e.flies === true,
   };
+  const sea = (r.sea ?? {}) as Record<string, unknown> & { seen?: unknown[] };
   const photos: Record<string, string> = {};
   if (r.photos && typeof r.photos === 'object') {
     for (const [k, v] of Object.entries(r.photos as Record<string, unknown>).slice(0, MAX_PHOTOS)) {
@@ -91,5 +97,7 @@ export function migrateFun(raw: unknown): FunSnapshot {
     hideSeek: count(r.hideSeek),
     rings: count(r.rings),
     photos,
+    sea: { seen: SEA_CREATURES.filter((c) => Array.isArray(sea.seen) && sea.seen.includes(c)), caught: count(sea.caught) },
+    tricks: count(r.tricks),
   };
 }

@@ -15,6 +15,9 @@ export interface AlbumFun {
   rainbow: boolean;
   hideSeek: number;
   rings: number;
+  sea: { icon: string; name: string; seen: boolean }[];
+  caught: number;
+  tricks: number;
   photos: { key: string; label: string; icon: string; img: string | null }[];
 }
 
@@ -45,6 +48,9 @@ export function funSection(d: AlbumFun): HTMLElement {
   box.appendChild(row(d.feathers.some((f) => f.found), d.rainbow ? '🌈' : '🪶', d.rainbow ? T.fun.albumFun.rainbow : T.fun.albumFun.feathers, `<span class="gems">${dots}</span>`));
   box.appendChild(row(d.hideSeek > 0, '🙈', T.fun.albumFun.hideSeek, `<span class="gems">🙈 ${d.hideSeek}</span>`));
   box.appendChild(row(d.rings > 0, '🪽', T.fun.albumFun.rings, `<span class="gems">🪽 ${d.rings}</span>`));
+  const sea = d.sea.map((c) => `<span class="sea-one ${c.seen ? 'on' : ''}" title="${c.seen ? c.name : '…'}">${c.seen ? c.icon : '❔'}</span>`).join('');
+  box.appendChild(row(d.sea.some((c) => c.seen) || d.caught > 0, '🐬', T.fun.albumFun.sea, `<span class="gems">${sea} 🐟 ${d.caught}</span>`));
+  box.appendChild(row(d.tricks > 0, '💫', T.fun.albumFun.tricks, `<span class="gems">💫 ${d.tricks}</span>`));
 
   box.appendChild(el('h3', '', T.fun.albumFun.photos(d.photos.filter((p) => p.img).length, d.photos.length)));
   const grid = el('div', 'photo-grid');

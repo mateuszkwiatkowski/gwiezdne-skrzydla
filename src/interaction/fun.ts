@@ -7,12 +7,14 @@ import { SantaFlyby } from './SantaFlyby';
 import { SkyQuest } from './SkyQuest';
 import { WeatherFun } from './WeatherFun';
 import { WinterFun } from './WinterFun';
+import { SeaFun } from './SeaFun';
 
 /** Everything added after the island adventure, plugged into the adventure (see `Extras`). */
 export function setupFun(a: Adventure) {
   return {
     // First: it sets up time, weather and season for the others.
     weather: a.extras.add(new WeatherFun(a)),
+    sea: a.extras.add(new SeaFun(a)),
     // Order matters for hints and the arrow: the sky first (only when close to it), then the rest.
     sky: a.extras.add(new SkyQuest(a)),
     // The girl's own present from Santa comes before the dragons' gifts.

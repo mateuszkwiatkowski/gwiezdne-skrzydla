@@ -4,6 +4,8 @@ import type { Adventure } from './Adventure';
 import { FEATHERS } from './feathers';
 import { DRAGON_IDS } from './IslandQuest';
 import { PHOTO_SUBJECTS } from './PhotoCamera';
+import { SEA_CREATURES } from './sea';
+import { T } from '../ui/strings';
 
 /** What the album shows about the newer adventures. */
 export function funAlbum(a: Adventure): AlbumFun {
@@ -20,6 +22,9 @@ export function funAlbum(a: Adventure): AlbumFun {
     rainbow: f.rainbow,
     hideSeek: f.hideSeek,
     rings: f.rings,
+    sea: SEA_CREATURES.map((c) => ({ icon: T.fun.sea.icons[c], name: T.fun.sea.names[c], seen: f.sea.seen.includes(c) })),
+    caught: f.sea.caught,
+    tricks: f.tricks,
     photos: Object.entries(PHOTO_SUBJECTS).map(([key, s]) => ({ key, label: a.fun.photo.label(key), icon: s.icon, img: f.photos[key] ?? null })),
   };
 }

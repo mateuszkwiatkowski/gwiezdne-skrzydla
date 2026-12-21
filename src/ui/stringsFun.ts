@@ -1,6 +1,7 @@
 /** Player-facing text for the newer adventures (`Extras`) and the on-screen controls. Merged into `T`. */
 import type { SeasonName } from '../world/season';
 import { callName, genitive } from './polish';
+import type { SeaCreature } from '../interaction/sea';
 
 /** What the photos in the album can show (dragons are shown under their current names). */
 const PHOTO_SUBJECTS: Record<string, { label: string; icon: string }> = {
@@ -17,6 +18,8 @@ const PHOTO_SUBJECTS: Record<string, { label: string; icon: string }> = {
   baby: { label: 'Mój smoczek', icon: '🐣' },
   cloud: { label: 'Chmurowy smok', icon: '☁️' },
   santa: { label: 'Mikołaj', icon: '🎅' },
+  dolphin: { label: 'Delfin', icon: '🐬' },
+  whale: { label: 'Wieloryb', icon: '🐋' },
   wegielek: { label: 'Węgielek', icon: '🐉' },
   perelka: { label: 'Perełka', icon: '🤍' },
   bursztyn: { label: 'Bursztyn', icon: '🧡' },
@@ -119,6 +122,20 @@ export const FUN_TEXT = {
     done: 'Wszystkie obręcze! Wicherek jest zachwycony!',
     hint: (n: number, all: number) => `Leć przez świecącą obręcz! (${n} / ${all})`,
   },
+  sea: {
+    icons: { dolphins: '🐬', whale: '🐋', glowfish: '✨' } as Record<SeaCreature, string>,
+    first: {
+      dolphins: 'Delfiny! Płyną i skaczą razem z Wami!',
+      whale: 'Wieloryb! Patrz, jaka fontanna!',
+      glowfish: 'Nocą morze świeci: to małe świecące rybki!',
+    } as Record<SeaCreature, string>,
+    names: { dolphins: 'Delfiny', whale: 'Wieloryb', glowfish: 'Świecące rybki' } as Record<SeaCreature, string>,
+    sub: 'Mieszkańcy morza',
+    caughtBasket: (dragon: string) => `${dragon} złowił rybkę! Jest w koszyku dla smoczków.`,
+    caughtEats: (dragon: string) => `${dragon} złowił rybkę i zjadł ją ze smakiem. Mniam!`,
+    caughtSub: 'Rybka z morza',
+    hintSkim: (dragon: string) => `Leć nisko nad wodą, a ${dragon} złowi rybkę 🐟`,
+  },
   seasons: SEASON_NEWS,
   seasonSub: 'Nowa pora roku',
   mounts: {
@@ -136,6 +153,8 @@ export const FUN_TEXT = {
     feathers: 'Tęczowe pióra',
     hideSeek: 'Chowany ze smoczkami',
     rings: 'Lot przez obręcze z Wicherkiem',
+    sea: 'Mieszkańcy morza',
+    tricks: 'Smocze sztuczki w powietrzu',
     photos: (n: number, all: number) => `Zdjęcia 📷 ${n} / ${all}`,
   },
 };

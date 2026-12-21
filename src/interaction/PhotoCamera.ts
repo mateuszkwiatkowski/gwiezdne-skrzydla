@@ -70,6 +70,11 @@ export class PhotoCamera implements Extra {
     const sleigh = this.a.fun.santa.sleigh.root;
     if (sleigh.visible) add('santa', sleigh.position, 1.5, 120);
     for (const x of family.extra) if (x.root.name.startsWith('cloud') && x.root.visible) add('cloud', x.position, 0.8);
+    const sea = this.a.fun.sea.life;
+    const dolphin = sea.dolphinAbove();
+    if (dolphin) add('dolphin', dolphin, 0.3, 80);
+    const whale = sea.whalePos();
+    if (whale) add('whale', whale, 1.5, 160);
     return out;
   }
 

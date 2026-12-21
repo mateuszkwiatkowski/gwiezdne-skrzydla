@@ -21,7 +21,7 @@ export function careStep(done: number): CareStep | null {
 }
 
 /**
- * Bath time in the lagoon (or by the sea on the beach): a few scrubs with a bubbly sponge, the
+ * Bath time in the lagoon: a few scrubs with a bubbly sponge, the
  * dragon shakes the water off (everyone gets splashed), then a few strokes with the brush until
  * his scales sparkle. He purrs the whole time.
  */
@@ -49,12 +49,15 @@ export class CareFun implements Extra {
   private get place(): boolean {
     const { world, player } = this.d;
     const z = world.zoneAt(player.position.x, player.position.z)?.id;
-    return z === 'lagoon' || z === 'beach';
+    return z === 'lagoon';
   }
 
   context(): ExtraContext | null {
     const a = this.a;
-    if (this.rest > 0 || a.distToDragon() > (this.done > 0 ? 6 : 4.2) || (this.done === 0 && this.d.dragon.busy) || !this.place) return null;
+    // Holding a fish means feeding someone: the bath waits.
+    if (this.rest > 0 || (this.done === 0 && a.carrying) || a.distToDragon() > (this.done > 0 ? 6 : 4.2) || (this.done === 0 && this.d.dragon.busy) || !this.place) return null;
+    // A hidden little dragon right here comes first (finding them is the story).
+    if (this.done === 0 && a.director.contextNear(this.d.player.position, a.carrying, a.distToDragon())?.kind === 'hatch') return null;
     const step = careStep(this.done);
     if (!step) return null;
     const C = T.fun.care;

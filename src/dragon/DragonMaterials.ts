@@ -294,6 +294,8 @@ function membraneMaterial(c: DragonMaterialControls, S: PaletteSlots): MeshPhysi
     roughness: 0.6,
     side: DoubleSide,
     sheen: 0.3,
+    // Darker along the bones (painted in the model), so the fingers show through the skin.
+    vertexColors: true,
     emissive: new Color('#000000'),
   });
   m.color = S.membrane;
@@ -319,7 +321,15 @@ function membraneMaterial(c: DragonMaterialControls, S: PaletteSlots): MeshPhysi
           float star = step(0.82, r) * smoothstep(size, 0.0, d);
           vec3 starCol = mix(uStarA, uStarB, step(0.95, r));
           totalEmissiveRadiance += starCol * star * (0.35 + uGlow * 1.8);
-        }`,
+        }
+        #if NUM_DIR_LIGHTS > 0
+        {
+          // Against the sun the thin skin lets light through (the bones stay darker): seen from
+          // below in flight, the wings glow softly.
+          float through = clamp(-dot(normal, directionalLights[0].direction), 0.0, 1.0);
+          totalEmissiveRadiance += diffuseColor.rgb * directionalLights[0].color * through * through * 1.6;
+        }
+        #endif`,
       );
   };
   return m;

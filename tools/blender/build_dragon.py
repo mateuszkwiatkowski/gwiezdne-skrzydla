@@ -532,14 +532,15 @@ def build_wing(side):
         verts[key] = v
         return v
 
-    sag = -0.05
+    # The membrane billows a little between the bones, like a sail.
+    sag = -0.085
     # Inner region: leading S-E-W, trailing B ~ F3 with a scallop.
     lead = [P['S'], P['E'], P['W']]
     inner = {}
     for i in range(nu + 1):
         u = i / nu
         L = polyline_point(lead, u)
-        T = scallop(P['B'], P['F3'], P['E'], 0.1, u)
+        T = scallop(P['B'], P['F3'], P['E'], 0.15, u)
         for j in range(nv + 1):
             v = j / nv
             p = L.lerp(T, v)
@@ -550,9 +551,9 @@ def build_wing(side):
     for k in range(na + 1):
         a = k / na
         if a <= 0.5:
-            O = scallop(P['F3'], P['F2'], P['W'], 0.18, a / 0.5)
+            O = scallop(P['F3'], P['F2'], P['W'], 0.27, a / 0.5)
         else:
-            O = scallop(P['F2'], P['F1'], P['W'], 0.16, (a - 0.5) / 0.5)
+            O = scallop(P['F2'], P['F1'], P['W'], 0.24, (a - 0.5) / 0.5)
         for j in range(nr + 1):
             r = j / nr
             if k == 0:
@@ -705,6 +706,19 @@ def paint_body(ob):
     me.color_attributes.active_color = attr
 
 
+def paint_membrane(ob, P):
+    """Darker along the arm and finger bones, light in between: the bones show through, most of all
+    against the light (the game's membrane shader lets the sun shine through the light parts)."""
+    me = ob.data
+    attr = me.color_attributes.new('Color', 'BYTE_COLOR', 'POINT')
+    bones = [(P['S'], P['E']), (P['E'], P['W']), (P['W'], P['F1']), (P['W'], P['F2']), (P['W'], P['F3'])]
+    for v in me.vertices:
+        d = min(seg_dist(v.co, a, b) for a, b in bones)
+        k = 1.0 - 0.42 * smoothstep(0.2, 0.0, d)
+        attr.data[v.index].color = (k, k, k, 1.0)
+    me.color_attributes.active_color = attr
+
+
 def paint_flat(ob, color):
     me = ob.data
     attr = me.color_attributes.new('Color', 'BYTE_COLOR', 'POINT')
@@ -817,7 +831,7 @@ def build(out_path, preview_dir=None):
         segs = bone_segments(rig, names)
         distance_weights(membrane, segs, falloff=3.5, keep=3, bias={'chest': 0.6, 'spine': 0.8})
         distance_weights(struts, segs[:5], falloff=6, keep=2)
-        paint_flat(membrane, (1, 1, 1))
+        paint_membrane(membrane, P)
         assign_material(membrane, mats['Membrane'])
         paint_body(struts)
         assign_material(struts, mats['Body'])

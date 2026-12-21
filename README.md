@@ -260,6 +260,7 @@ Korzystaj tylko z modeli, do których masz prawa (własnych albo z odpowiednią 
 | Lećmy! / Wyląduj | przycisk 🐉 / 🛬 | F |
 | W górę / w dół (w locie) | ⬆️ ⬇️ | Spacja / C |
 | Szybciej (w locie) | 💨 | Shift |
+| Sztuczka w powietrzu | ✨ (duży przycisk w locie) | E |
 | Zawołaj smoka | 📣 | Q |
 | Pauza | ⏸ w lewym górnym rogu | Esc |
 
@@ -402,6 +403,33 @@ Smok zawraca łagodnie do najbliższej wyspy, gdy odlecisz za daleko w morze.
   cienie sięgające daleko w locie, zacienione doliny i warstwy skał na klifach. W ustawieniu **Niska**
   obróbka obrazu jest wyłączona (gdyby gra się cięła, to pierwsza rzecz do zmiany).
 
+### Jeszcze więcej zabawy (grudzień 2026)
+
+- **Czytanie na głos:** gra czyta podpowiedzi, nowiny, słowa przyjaciela, rozmowy i zagadki rybaka
+  wbudowanym polskim głosem urządzenia (działa bez internetu, nic nie wychodzi z urządzenia).
+  Stuknięcie w podpowiedź u góry czyta ją jeszcze raz, w rozmowie jest przycisk 🔊. W zagadkach głos
+  czyta pytanie słowami („7 plus 5 równa się ile?”), ale nigdy nie podpowiada wyniku. Wyłącza się w
+  **Ustawienia → Czytaj na głos**; ustawienie się nie pokazuje, gdy przeglądarka nie ma polskiego głosu.
+  Na iPadzie głos rusza po pierwszym stuknięciu w grę (wymóg Safari).
+- **Morze żyje:** w locie między wyspami obok smoka wyskakują z wody **delfiny**, czasem wynurza się
+  **wieloryb** z fontanną, a nocą morze świeci **ławicami małych rybek**. Lecąc **nisko nad wodą**
+  smok sam łapie rybkę: pierwsze trafiają do koszyka dla smoczków (do 3), następne zjada od razu.
+  Delfina i wieloryba można sfotografować 📷.
+- **Sztuczki w locie:** w powietrzu duży przycisk zmienia się w **✨ Sztuczka**: smok robi beczkę,
+  a co trzeci raz pętlę, zostawiając gwiezdny pył; smoczki lecące obok powtarzają po kolei.
+  Trzeba być trochę wyżej nad ziemią (gra łagodnie o tym przypomni).
+- **Kąpiel w lagunie:** przy Węgielku nad Błękitną Laguną ✋ **Wykąp smoka**: kilka razy gąbka
+  z bańkami, smok się otrzepuje i chlapie, potem szczotka, aż łuski lśnią.
+- **Smocze legowisko:** na łące nad plażą (po drodze do doliny) jest gniazdo smoków. Po wyspach ukryto
+  **12 skarbów** w małych skrzyneczkach (strzałka prowadzi ✨): połowa to ozdoby do legowiska (muszla,
+  kryształy, lampion, poduszka, kwiaty, gwiezdna lampka), które kładzie się na kamykach wokół gniazda,
+  a połowa trafia do **Smoczej szafy** (skrzynia przy skałach): wianek, kokarda, słomkowy kapelusz,
+  gwiezdna spinka, naszyjnik z muszelek, kwiatek. Każdy smok (i własny smoczek) może coś nosić.
+- **Gwiazdozbiory:** w gnieździe ✋ **Patrz w gwiazdy**: zapada noc, a dziecko łączy palcem jasne
+  gwiazdy we własny gwiazdozbiór i nadaje mu imię. Zostaje na nocnym niebie nad wyspami (do sześciu).
+- **Skrzydła smoka:** wyraźniejsze palce i wycięcia błony, a pod słońce błona lekko prześwituje.
+- Album ma nowe wiersze: mieszkańcy morza i złowione rybki, sztuczki, kąpiele, skarby, gwiazdozbiory.
+
 ## 11. Testy
 
 ```sh
@@ -412,7 +440,8 @@ npm run e2e         # testy w przeglądarce (Playwright; Chrome, Firefox i widok
 ```
 
 Testy logiki obejmują oswajanie, zadanie rodziny, zapis i jego migracje, model lotu i lądowanie,
-wyspy i loty między nimi, zagadki rybaka, jaskinie, dobę, pogodę i pory roku. Testy w przeglądarce
+wyspy i loty między nimi, zagadki rybaka, jaskinie, dobę, pogodę i pory roku, czytanie na głos,
+morze, sztuczki, skarby i legowisko, gwiazdozbiory. Testy w przeglądarce
 przechodzą całą historię: od pierwszego spotkania i lotu przez rodzinę smoczków, wyspy, jaskinie
 i święto latarni, po zimę, jajo, podniebne wyspy, zabawy i zmiany pór dnia. Sprawdzają też brak błędów
 w konsoli, brak połączeń z internetem, działanie offline, to, że nic nie zasłania przycisków

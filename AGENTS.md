@@ -179,7 +179,22 @@ Kontrakt jest w `src/dragon/DragonRig.ts`:
   czysta logika toru i harmonogramu w `santa.ts`, model `world/santaSleigh.ts` (własny projekt; renifery bez
   czerwonego nosa ze znanej piosenki). Zapis: `fun.santaSeen`, `fun.santaGift`. Cel w ruchu: `GuideTarget.noBeacon`.
 - Zagadki z literami: `interaction/puzzleLetters.ts` (słowa bez dwuznaków na początku).
-- Narzędzia do zrzutów: `tools/ride.mjs`, `winter.mjs`, `winter-play.mjs`, `egg.mjs`, `sky.mjs`, `games.mjs`, `album.mjs`, `letters.mjs`, `santa.mjs`, `santa-view.mjs`, `santa-track.mjs`, `santa-gift.mjs`, `sky-cycle.mjs` (pory dnia, pogoda, pory roku z tych samych ujęć).
+- Czytanie na głos: `ui/Voice.ts` (`voice.say(tekst, kanał)`, kolejka; `talk` przerywa, nowa `hint` zastępuje starą),
+  zamiana tekstu na mowę w `ui/speakable.ts` (czysta: emoji precz, znaki matematyczne słowami, WIELKIE słowa jako słowa).
+  Zagadki z obrazkiem zamiast słowa mają `Puzzle.say`. W przeglądarce sterowanej testem (`navigator.webdriver`) głos milczy,
+  chyba że test ustawi `window.__voiceTest` i podsłuchuje `speechSynthesis.speak` (`tests/e2e/voice.spec.ts`).
+- Morze: `world/SeaLife.ts` (delfiny, wieloryb, świecące ławice), `interaction/SeaFun.ts` (kiedy, łowienie), czysta logika
+  w `sea.ts`. Sztuczki: `dragon/tricks.ts` (poza czysta), `DragonActor.startTrick` (przesunięcie od toru lotu w `trickOffset`),
+  `interaction/TrickFun.ts`; w locie ✋ = ✨ (`ActionButtons`, `FlightScenes.updateFly`).
+- Kąpiel: `interaction/CareFun.ts`. Legowisko, skarby i szafa: `world/Den.ts`, `interaction/DenFun.ts`, dane i logika
+  w `treasures.ts`, ubranka `dragon/accessories.ts` (na `DragonActor.crown` albo `neck`), panel `ui/WardrobePanel.ts`.
+  Ubranie trzyma się smoka po id (`fun.worn`), nie aktora: przy lotach na innym smoku `syncWorn` przenosi je za wyglądem.
+- Gwiazdozbiory: `interaction/StarFun.ts` (tryb `stars`), `starDrawing.ts` (czysta), panel `ui/StarPanel.ts`,
+  rysowane przez `render/Constellation.ts` (ten sam co gwiazdozbiór smoka).
+- Zapis `fun` doszły: `sea`, `tricks`, `baths`, `treasures`, `den`, `worn`, `stars` (walidacja w `save/fun.ts`; bez zmiany
+  `SAVE_VERSION`, bo brakujące pola mają wartości domyślne).
+- Narzędzia do zrzutów: `tools/sea.mjs`, `tricks.mjs`, `bath.mjs`, `den.mjs`, `stars.mjs`, `wings.mjs` (OUT=before|after),
+  `webkit-ipad.mjs` (silnik Safari z ekranem i dotykiem iPada), `tools/ride.mjs`, `winter.mjs`, `winter-play.mjs`, `egg.mjs`, `sky.mjs`, `games.mjs`, `album.mjs`, `letters.mjs`, `santa.mjs`, `santa-view.mjs`, `santa-track.mjs`, `santa-gift.mjs`, `sky-cycle.mjs` (pory dnia, pogoda, pory roku z tych samych ujęć).
 
 ## Przyciski i mysz
 
@@ -199,6 +214,7 @@ Kontrakt jest w `src/dragon/DragonRig.ts`:
   `companions.spec.ts` (krowa, kury, karmienie, przyjaciel, muzyka i wodospad),
   `winter.spec.ts` (lot na Perełce, zima i prezenty, jajo, podniebne wyspy, zabawy i zdjęcia),
   `sky.spec.ts` (doba, deszcz i tęcza, „Zawsze ładna”, zachód przewija zegar, pory roku),
+  `voice.spec.ts` (czytanie na głos), `play.spec.ts` (sztuczka, rybka z morza, skarb, legowisko, szafa, gwiazdozbiór, kąpiel),
   zrzuty w rozdzielczościach iPada. Gra udostępnia `window.__game` (tylko do testów i debugowania).
 - Nie twierdź, że coś przetestowano na fizycznym iPadzie, jeśli tak nie było.
 
